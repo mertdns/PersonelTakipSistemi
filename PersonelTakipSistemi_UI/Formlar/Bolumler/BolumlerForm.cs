@@ -6,13 +6,15 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PersonelTakipSistemi_UI.Formlar.BolumEkle
 {
-    public partial class BolumEkleForm : Form
+    public partial class BolumlerForm : Form
     {
         private readonly IBolumService bolumService = new BolumService();
 
-        public BolumEkleForm()
+        private readonly ComboBox cmbBolumler;
+        public BolumlerForm(ComboBox cmbBolumler)
         {
             InitializeComponent();
+            this.cmbBolumler = cmbBolumler;
         }
 
         private async void btnBolumEkle_Click(object sender, EventArgs e)
@@ -27,7 +29,8 @@ namespace PersonelTakipSistemi_UI.Formlar.BolumEkle
                 txtBolumAd.Text = "";
 
                 MessageBox.Show("Bölüm başarıyla eklendi", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information)
-;            }
+;
+            }
             catch (ValidationException ex)
             {
                 txtBolumAd.Focus();
@@ -41,7 +44,14 @@ namespace PersonelTakipSistemi_UI.Formlar.BolumEkle
 
         private async void BolumEkle_Load(object sender, EventArgs e)
         {
+            // form yüklendiğinde güncel bölümleri veritabanından çekler.
             dgwBolumler.DataSource = MapperConfig.Mapper.Map<List<BolumEkleDTO>>(await bolumService.SListele());
+        }
+
+        private async void BolumlerForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            // yeni bir bölüm eklendiğinde ve bu form kapandığında eski formadki combobox'ın verileri güncellenir.
+            cmbBolumler.DataSource = await bolumService.SListele();
         }
     }
 }

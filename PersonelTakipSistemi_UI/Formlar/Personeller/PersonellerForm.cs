@@ -1,15 +1,10 @@
 ﻿using PersonelTakipSistemi_Business.Abstract;
 using PersonelTakipSistemi_Business.Concrete;
+using PersonelTakipSistemi_DTO.DTOs.Adres;
 using PersonelTakipSistemi_DTO.DTOs.Personel;
 using PersonelTakipSistemi_UI.Formlar.BolumEkle;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+
 
 namespace PersonelTakipSistemi_UI.Formlar.Personeller
 {
@@ -17,6 +12,7 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
     {
         private readonly IPersonelService personelService = new PersonelService();
         private readonly IBolumService bolumService = new BolumService();
+        private readonly IAdresService adresService = new AdresService();
 
         public PersonellerForm()
         {
@@ -28,21 +24,28 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
             dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
             cmbBolumler.DataSource = await bolumService.SListele();
             cmbBolumler.DisplayMember = "BolumAd";
-            cmbBolumler.ValueMember = "BolumId";
+            cmbBolumler.ValueMember = "Id";
         }
 
         private async void btnKaydet_Click(object sender, EventArgs e)
         {
             try
             {
-                await personelService.SEKle(new PersonelEkleDTO()
+                var (personelListDto, personelId) = await personelService.SEKle(new PersonelEkleDTO()
                 {
                     PersonelAd = txtAd.Text,
                     PersonelSoyad = txtSoyad.Text,
-                    PersonelAdres = rctAdres.Text,
                     PersonelMaas = decimal.TryParse(txtMaas.Text, out decimal maas) ? maas : null,
-                    BolumId = cmbBolumler.SelectedValue != null && Guid.TryParse(cmbBolumler.SelectedValue.ToString(), out Guid bolumId) ? bolumId : null
+                    Id = cmbBolumler.SelectedValue != null && Guid.TryParse(cmbBolumler.SelectedValue.ToString(), out Guid bolumId) ? bolumId : null
                 });
+
+                var (adresListDto, adresId) = await adresService.SEKle(new AdresEkleDTO()
+                {
+                    Il = txtSehir.Text,
+                    Ilce = txtIlce.Text,
+                    Mahalle = txtMahalle.Text,
+                    Detay = rctAdresDetay.Text,
+                }, personelId);
 
                 MessageBox.Show("Personel başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -59,9 +62,9 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
             }
         }
 
-        private void btnBolumEkle_Click(object sender, EventArgs e)
+        private void btnYeniBolumOlustur_Click(object sender, EventArgs e)
         {
-            BolumEkleForm bolumEkleForm = new BolumEkleForm();
+            BolumlerForm bolumEkleForm = new BolumlerForm(cmbBolumler);
             bolumEkleForm.ShowDialog();
         }
     }

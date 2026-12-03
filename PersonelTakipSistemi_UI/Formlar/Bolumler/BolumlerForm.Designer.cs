@@ -1,6 +1,6 @@
 ﻿namespace PersonelTakipSistemi_UI.Formlar.BolumEkle
 {
-    partial class BolumEkleForm
+    partial class BolumlerForm
     {
         /// <summary>
         /// Required designer variable.
@@ -61,7 +61,7 @@
             btnBolumEkle.UseVisualStyleBackColor = true;
             btnBolumEkle.Click += btnBolumEkle_Click;
             // 
-            // BolumEkleForm
+            // BolumlerForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -72,9 +72,10 @@
             Controls.Add(dgwBolumler);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
-            Name = "BolumEkleForm";
+            Name = "BolumlerForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "BolumEkle";
+            FormClosing += BolumlerForm_FormClosing;
             Load += BolumEkle_Load;
             ((System.ComponentModel.ISupportInitialize)dgwBolumler).EndInit();
             ResumeLayout(false);

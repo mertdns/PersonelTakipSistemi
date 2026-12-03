@@ -13,7 +13,7 @@ namespace PersonelTakipSistemi_Business.Concrete
     {
         private readonly IPersonelRepository personelRepository = new PersonelRepository();
 
-        public async Task<PersonelListDTO> SEKle(PersonelEkleDTO p)
+        public async Task<(PersonelListDTO, Guid)> SEKle(PersonelEkleDTO p)
         {
             if(string.IsNullOrWhiteSpace(p.PersonelAd) || string.IsNullOrWhiteSpace(p.PersonelSoyad))
             {
@@ -25,13 +25,13 @@ namespace PersonelTakipSistemi_Business.Concrete
                 throw new ValidationException("Maaş sıfırdan büyük ve doğru formatta olmalıdır.");
             }
 
-            if(p.BolumId == null || p.BolumId == Guid.Empty)
+            if(p.Id == null || p.Id == Guid.Empty)
             {
                 throw new ValidationException("Personel bölümünü seçiniz.");
             }
 
             var personel = await personelRepository.EKle(MapperConfig.Mapper.Map<Personel>(p));
-            return MapperConfig.Mapper.Map<PersonelListDTO>(personel);
+            return (MapperConfig.Mapper.Map<PersonelListDTO>(personel), personel.Id);
         }
 
         public async Task<List<PersonelListDTO>> SGetPersonellerWithBolumAsync()

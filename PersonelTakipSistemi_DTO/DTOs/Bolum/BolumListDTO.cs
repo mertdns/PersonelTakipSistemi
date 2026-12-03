@@ -7,6 +7,6 @@ namespace PersonelTakipSistemi_DTO.DTOs.Bolum
     public class BolumListDTO
     {
         public string BolumAd { get; set; }
-        public string BolumId { get; set; }
+        public Guid Id { get; set; }
     }
 }

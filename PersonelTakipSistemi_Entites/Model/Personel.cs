@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Reflection.Metadata.Ecma335;
-using System.Text;
 
 namespace PersonelTakipSistemi_Entites.Model
 {
-    public class Personel
+    public class Personel : Base
     {
-        [Key]
-        public Guid PersonelId { get; set; }
 
         [StringLength(50)]
         public string PersonelAd { get; set; }
@@ -20,12 +14,15 @@ namespace PersonelTakipSistemi_Entites.Model
 
         public decimal PersonelMaas { get; set; }
 
-        public string? PersonelAdres { get; set; }
-
+        // Foreign Key
         public Guid BolumId { get; set; }
 
 
+        // Navigation Properties
+
         [ForeignKey(nameof(BolumId))]
         public Bolum Bolum { get; set; }
+
+        public Adres? Adres { get; set; }
     }
 }

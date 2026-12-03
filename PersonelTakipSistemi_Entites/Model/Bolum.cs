@@ -5,13 +5,11 @@ using System.Text;
 
 namespace PersonelTakipSistemi_Entites.Model
 {
-    public class Bolum
+    public class Bolum : Base
     {
-        [Key]
-        public Guid BolumId { get; set; }
-
         public string BolumAd { get; set; }
 
+        // Navigation Property
         public List<Personel> Personeller { get; set; }
     }
 }

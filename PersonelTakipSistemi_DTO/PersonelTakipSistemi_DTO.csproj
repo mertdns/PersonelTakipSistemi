@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\PersonelTakipSistemi_Entites\PersonelTakipSistemi_Entites.csproj" />
+  </ItemGroup>
+
 </Project>

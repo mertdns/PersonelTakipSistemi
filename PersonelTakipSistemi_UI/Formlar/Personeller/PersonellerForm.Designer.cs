@@ -28,22 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             txtAd = new TextBox();
             txtSoyad = new TextBox();
             txtMaas = new TextBox();
-            rctAdres = new RichTextBox();
-            lblAdres = new Label();
+            rctAdresDetay = new RichTextBox();
+            lblAdresDetay = new Label();
             btnKaydet = new Button();
             dgwVeriler = new DataGridView();
             cmbBolumler = new ComboBox();
             lblBolumler = new Label();
-            btnBolumEkle = new Button();
+            grbPersonelBilgileri = new GroupBox();
+            grbAdresBilgileri = new GroupBox();
+            txtMahalle = new TextBox();
+            txtIlce = new TextBox();
+            txtSehir = new TextBox();
+            cmsFormStrip = new ContextMenuStrip(components);
+            btnYeniBolumOlustur = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dgwVeriler).BeginInit();
+            grbPersonelBilgileri.SuspendLayout();
+            grbAdresBilgileri.SuspendLayout();
+            cmsFormStrip.SuspendLayout();
             SuspendLayout();
             // 
             // txtAd
             // 
-            txtAd.Location = new Point(45, 32);
+            txtAd.Location = new Point(41, 45);
             txtAd.Name = "txtAd";
             txtAd.PlaceholderText = "Ad";
             txtAd.Size = new Size(253, 23);
@@ -51,7 +61,7 @@
             // 
             // txtSoyad
             // 
-            txtSoyad.Location = new Point(45, 78);
+            txtSoyad.Location = new Point(41, 91);
             txtSoyad.Name = "txtSoyad";
             txtSoyad.PlaceholderText = "Soyad";
             txtSoyad.Size = new Size(253, 23);
@@ -59,51 +69,53 @@
             // 
             // txtMaas
             // 
-            txtMaas.Location = new Point(45, 128);
+            txtMaas.Location = new Point(41, 141);
             txtMaas.Name = "txtMaas";
             txtMaas.PlaceholderText = "Maaş";
             txtMaas.Size = new Size(253, 23);
             txtMaas.TabIndex = 2;
             // 
-            // rctAdres
+            // rctAdresDetay
             // 
-            rctAdres.Location = new Point(45, 258);
-            rctAdres.Name = "rctAdres";
-            rctAdres.Size = new Size(253, 96);
-            rctAdres.TabIndex = 3;
-            rctAdres.Text = "";
+            rctAdresDetay.Location = new Point(32, 190);
+            rctAdresDetay.MaxLength = 250;
+            rctAdresDetay.Name = "rctAdresDetay";
+            rctAdresDetay.Size = new Size(253, 96);
+            rctAdresDetay.TabIndex = 3;
+            rctAdresDetay.Text = "";
             // 
-            // lblAdres
+            // lblAdresDetay
             // 
-            lblAdres.AutoSize = true;
-            lblAdres.Location = new Point(45, 240);
-            lblAdres.Name = "lblAdres";
-            lblAdres.Size = new Size(40, 15);
-            lblAdres.TabIndex = 4;
-            lblAdres.Text = "Adres:";
+            lblAdresDetay.AutoSize = true;
+            lblAdresDetay.Location = new Point(32, 172);
+            lblAdresDetay.Name = "lblAdresDetay";
+            lblAdresDetay.Size = new Size(40, 15);
+            lblAdresDetay.TabIndex = 4;
+            lblAdresDetay.Text = "Detay:";
             // 
             // btnKaydet
             // 
-            btnKaydet.Location = new Point(99, 370);
+            btnKaydet.BackColor = Color.FromArgb(255, 192, 192);
+            btnKaydet.Location = new Point(355, 636);
             btnKaydet.Name = "btnKaydet";
-            btnKaydet.Size = new Size(130, 40);
+            btnKaydet.Size = new Size(261, 47);
             btnKaydet.TabIndex = 5;
-            btnKaydet.Text = "Kaydet";
-            btnKaydet.UseVisualStyleBackColor = true;
+            btnKaydet.Text = "Personel Kaydet";
+            btnKaydet.UseVisualStyleBackColor = false;
             btnKaydet.Click += btnKaydet_Click;
             // 
             // dgwVeriler
             // 
             dgwVeriler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgwVeriler.Location = new Point(345, 22);
+            dgwVeriler.Location = new Point(396, 22);
             dgwVeriler.Name = "dgwVeriler";
-            dgwVeriler.Size = new Size(527, 386);
+            dgwVeriler.Size = new Size(546, 586);
             dgwVeriler.TabIndex = 6;
             // 
             // cmbBolumler
             // 
             cmbBolumler.FormattingEnabled = true;
-            cmbBolumler.Location = new Point(45, 196);
+            cmbBolumler.Location = new Point(41, 209);
             cmbBolumler.Name = "cmbBolumler";
             cmbBolumler.Size = new Size(121, 23);
             cmbBolumler.TabIndex = 7;
@@ -111,47 +123,102 @@
             // lblBolumler
             // 
             lblBolumler.AutoSize = true;
-            lblBolumler.Location = new Point(45, 176);
+            lblBolumler.Location = new Point(41, 189);
             lblBolumler.Name = "lblBolumler";
-            lblBolumler.Size = new Size(58, 15);
+            lblBolumler.Size = new Size(93, 15);
             lblBolumler.TabIndex = 8;
-            lblBolumler.Text = "Bölümler:";
+            lblBolumler.Text = "Personel Bölüm:";
             // 
-            // btnBolumEkle
+            // grbPersonelBilgileri
             // 
-            btnBolumEkle.Font = new Font("Segoe UI", 12F);
-            btnBolumEkle.Location = new Point(331, 448);
-            btnBolumEkle.Name = "btnBolumEkle";
-            btnBolumEkle.Size = new Size(232, 52);
-            btnBolumEkle.TabIndex = 9;
-            btnBolumEkle.Text = "Bölüm Ekle";
-            btnBolumEkle.UseVisualStyleBackColor = true;
-            btnBolumEkle.Click += btnBolumEkle_Click;
+            grbPersonelBilgileri.BackColor = SystemColors.ControlLight;
+            grbPersonelBilgileri.Controls.Add(txtAd);
+            grbPersonelBilgileri.Controls.Add(txtSoyad);
+            grbPersonelBilgileri.Controls.Add(txtMaas);
+            grbPersonelBilgileri.Controls.Add(lblBolumler);
+            grbPersonelBilgileri.Controls.Add(cmbBolumler);
+            grbPersonelBilgileri.Location = new Point(27, 22);
+            grbPersonelBilgileri.Name = "grbPersonelBilgileri";
+            grbPersonelBilgileri.Size = new Size(342, 252);
+            grbPersonelBilgileri.TabIndex = 11;
+            grbPersonelBilgileri.TabStop = false;
+            grbPersonelBilgileri.Text = "Personel Bilgileri";
             // 
-            // Form1
+            // grbAdresBilgileri
+            // 
+            grbAdresBilgileri.BackColor = SystemColors.GradientInactiveCaption;
+            grbAdresBilgileri.Controls.Add(txtMahalle);
+            grbAdresBilgileri.Controls.Add(txtIlce);
+            grbAdresBilgileri.Controls.Add(txtSehir);
+            grbAdresBilgileri.Controls.Add(rctAdresDetay);
+            grbAdresBilgileri.Controls.Add(lblAdresDetay);
+            grbAdresBilgileri.Location = new Point(27, 293);
+            grbAdresBilgileri.Name = "grbAdresBilgileri";
+            grbAdresBilgileri.Size = new Size(342, 315);
+            grbAdresBilgileri.TabIndex = 12;
+            grbAdresBilgileri.TabStop = false;
+            grbAdresBilgileri.Text = "Adres Bilgileri";
+            // 
+            // txtMahalle
+            // 
+            txtMahalle.Location = new Point(32, 114);
+            txtMahalle.Name = "txtMahalle";
+            txtMahalle.PlaceholderText = "Mahalle";
+            txtMahalle.Size = new Size(253, 23);
+            txtMahalle.TabIndex = 7;
+            // 
+            // txtIlce
+            // 
+            txtIlce.Location = new Point(32, 73);
+            txtIlce.Name = "txtIlce";
+            txtIlce.PlaceholderText = "İlçe";
+            txtIlce.Size = new Size(253, 23);
+            txtIlce.TabIndex = 6;
+            // 
+            // txtSehir
+            // 
+            txtSehir.Location = new Point(32, 32);
+            txtSehir.Name = "txtSehir";
+            txtSehir.PlaceholderText = "İl";
+            txtSehir.Size = new Size(253, 23);
+            txtSehir.TabIndex = 5;
+            // 
+            // cmsFormStrip
+            // 
+            cmsFormStrip.Items.AddRange(new ToolStripItem[] { btnYeniBolumOlustur });
+            cmsFormStrip.Name = "contextMenuStrip1";
+            cmsFormStrip.Size = new Size(177, 26);
+            // 
+            // btnYeniBolumOlustur
+            // 
+            btnYeniBolumOlustur.Name = "btnYeniBolumOlustur";
+            btnYeniBolumOlustur.Size = new Size(176, 22);
+            btnYeniBolumOlustur.Text = "Yeni Bölüm Oluştur";
+            btnYeniBolumOlustur.Click += btnYeniBolumOlustur_Click;
+            // 
+            // PersonellerForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(884, 525);
-            Controls.Add(btnBolumEkle);
-            Controls.Add(lblBolumler);
-            Controls.Add(cmbBolumler);
-            Controls.Add(dgwVeriler);
+            ClientSize = new Size(955, 695);
+            ContextMenuStrip = cmsFormStrip;
+            Controls.Add(grbAdresBilgileri);
+            Controls.Add(grbPersonelBilgileri);
             Controls.Add(btnKaydet);
-            Controls.Add(lblAdres);
-            Controls.Add(rctAdres);
-            Controls.Add(txtMaas);
-            Controls.Add(txtSoyad);
-            Controls.Add(txtAd);
+            Controls.Add(dgwVeriler);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
-            Name = "Form1";
+            Name = "PersonellerForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Personel Takip Sistemi";
+            Text = "+";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dgwVeriler).EndInit();
+            grbPersonelBilgileri.ResumeLayout(false);
+            grbPersonelBilgileri.PerformLayout();
+            grbAdresBilgileri.ResumeLayout(false);
+            grbAdresBilgileri.PerformLayout();
+            cmsFormStrip.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -159,12 +226,18 @@
         private TextBox txtAd;
         private TextBox txtSoyad;
         private TextBox txtMaas;
-        private RichTextBox rctAdres;
-        private Label lblAdres;
+        private RichTextBox rctAdresDetay;
+        private Label lblAdresDetay;
         private Button btnKaydet;
         private DataGridView dgwVeriler;
         private ComboBox cmbBolumler;
         private Label lblBolumler;
-        private Button btnBolumEkle;
+        private GroupBox grbPersonelBilgileri;
+        private GroupBox grbAdresBilgileri;
+        private TextBox txtSehir;
+        private TextBox txtMahalle;
+        private TextBox txtIlce;
+        private ContextMenuStrip cmsFormStrip;
+        private ToolStripMenuItem btnYeniBolumOlustur;
     }
 }

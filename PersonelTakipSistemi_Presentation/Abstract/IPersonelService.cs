@@ -6,7 +6,7 @@ namespace PersonelTakipSistemi_Business.Abstract
     public interface IPersonelService : IGenericService<Personel>
     {
         Task<List<PersonelListDTO>> SGetPersonellerWithBolumAsync();
-        Task<PersonelListDTO> SEKle(PersonelEkleDTO p);
+        Task<(PersonelListDTO, Guid)> SEKle(PersonelEkleDTO p);
 
     }
 }
