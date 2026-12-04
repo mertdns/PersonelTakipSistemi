@@ -14,6 +14,8 @@ namespace PersonelTakipSistemi_Entites.Model
 
         public decimal PersonelMaas { get; set; }
 
+        public string? PersonelResimAd { get; set; }
+
         // Foreign Key
         public Guid BolumId { get; set; }
 

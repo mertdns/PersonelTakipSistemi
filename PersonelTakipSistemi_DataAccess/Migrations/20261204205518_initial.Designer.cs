@@ -12,7 +12,7 @@ using PersonelTakipSistemi_DataAccess.Context;
 namespace PersonelTakipSistemi_DataAccess.Migrations
 {
     [DbContext(typeof(PersonelDbContext))]
-    [Migration("20261203114522_initial")]
+    [Migration("20261204205518_initial")]
     partial class initial
     {
         /// <inheritdoc />
@@ -118,6 +118,9 @@ namespace PersonelTakipSistemi_DataAccess.Migrations
                     b.Property<decimal>("PersonelMaas")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("PersonelResimAd")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("PersonelSoyad")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -159,8 +162,7 @@ namespace PersonelTakipSistemi_DataAccess.Migrations
 
             modelBuilder.Entity("PersonelTakipSistemi_Entites.Model.Personel", b =>
                 {
-                    b.Navigation("Adres")
-                        .IsRequired();
+                    b.Navigation("Adres");
                 });
 #pragma warning restore 612, 618
         }

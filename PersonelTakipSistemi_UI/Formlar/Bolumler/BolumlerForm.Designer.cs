@@ -1,4 +1,4 @@
-﻿namespace PersonelTakipSistemi_UI.Formlar.BolumEkle
+﻿namespace PersonelTakipSistemi_UI.Formlar.Bolumler
 {
     partial class BolumlerForm
     {
@@ -74,8 +74,7 @@
             MaximizeBox = false;
             Name = "BolumlerForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BolumEkle";
-            FormClosing += BolumlerForm_FormClosing;
+            Text = "Bölümler";
             Load += BolumEkle_Load;
             ((System.ComponentModel.ISupportInitialize)dgwBolumler).EndInit();
             ResumeLayout(false);

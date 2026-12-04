@@ -33,6 +33,7 @@ namespace PersonelTakipSistemi_DataAccess.Migrations
                     PersonelAd = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     PersonelSoyad = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     PersonelMaas = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    PersonelResimAd = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     BolumId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     OlusturulmaTarih = table.Column<DateTime>(type: "datetime2", nullable: false),
                     GuncellenmeTarih = table.Column<DateTime>(type: "datetime2", nullable: false)

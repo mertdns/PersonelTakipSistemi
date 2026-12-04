@@ -1,13 +1,21 @@
 ﻿using PersonelTakipSistemi_Business.Abstract;
 using PersonelTakipSistemi_DataAccess.Concrete;
 using PersonelTakipSistemi_DataAccess.Repoistory;
-using PersonelTakipSistemi_Entites.Model;
 
 namespace PersonelTakipSistemi_Business.Concrete
 {
     public class GenericService<T> : IGenericService<T> where T : class
     {
-        private readonly IGenericRepository<T> repository = new GenericRepository<T>();
+        protected readonly IGenericRepository<T> repository;
+
+        public GenericService() : this(new GenericRepository<T>())
+        {
+        }
+
+        protected GenericService(IGenericRepository<T> repository)
+        {
+            this.repository = repository;
+        }
 
         public async Task<T> SEKle(T p)
         {

@@ -5,6 +5,7 @@ namespace PersonelTakipSistemi_Business.Abstract
 {
     public interface IAdresService : IGenericService<Adres>
     {
+        void Dogrula(AdresEkleDTO adres);
         Task<(AdresListDTO, Guid)> SEKle(AdresEkleDTO adres, Guid personelId);
     }
 }

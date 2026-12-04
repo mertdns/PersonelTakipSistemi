@@ -1,4 +1,5 @@
-﻿using PersonelTakipSistemi_DTO.DTOs.Personel;
+﻿using PersonelTakipSistemi_DTO.DTOs.Adres;
+using PersonelTakipSistemi_DTO.DTOs.Personel;
 using PersonelTakipSistemi_Entites.Model;
 
 namespace PersonelTakipSistemi_Business.Abstract
@@ -7,6 +8,6 @@ namespace PersonelTakipSistemi_Business.Abstract
     {
         Task<List<PersonelListDTO>> SGetPersonellerWithBolumAsync();
         Task<(PersonelListDTO, Guid)> SEKle(PersonelEkleDTO p);
-
+        Task<(PersonelListDTO, Guid)> SEKle(PersonelEkleDTO p, AdresEkleDTO adres);
     }
 }

@@ -9,10 +9,12 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
     {
         public async Task<List<Personel>> GetPersonellerWithBolumAsync()
         {
-            using (PersonelDbContext context = new PersonelDbContext())
-            {
-                return await context.Personeller.Include(x => x.Bolum).ToListAsync();
-            }
+            await using var context = ContextOlustur();
+            return await context.Personeller
+                .AsNoTracking()
+                .Include(x => x.Bolum)
+                .Include(x => x.Adres)
+                .ToListAsync();
         }
     }
 }

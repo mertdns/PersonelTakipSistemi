@@ -1,20 +1,28 @@
 ﻿using PersonelTakipSistemi_Business.Abstract;
 using PersonelTakipSistemi_Business.Concrete;
-using PersonelTakipSistemi_Business.Config;
 using PersonelTakipSistemi_DTO.DTOs.Bolum;
 using System.ComponentModel.DataAnnotations;
 
-namespace PersonelTakipSistemi_UI.Formlar.BolumEkle
+namespace PersonelTakipSistemi_UI.Formlar.Bolumler
 {
     public partial class BolumlerForm : Form
     {
         private readonly IBolumService bolumService = new BolumService();
 
-        private readonly ComboBox cmbBolumler;
-        public BolumlerForm(ComboBox cmbBolumler)
+        public BolumlerForm()
         {
             InitializeComponent();
-            this.cmbBolumler = cmbBolumler;
+        }
+
+        private async Task BolumleriYukleAsync()
+        {
+            dgwBolumler.DataSource = null;
+            dgwBolumler.DataSource = await bolumService.SListele();
+
+            if (dgwBolumler.Columns["Id"] is { } idKolonu)
+            {
+                idKolonu.Visible = false;
+            }
         }
 
         private async void btnBolumEkle_Click(object sender, EventArgs e)
@@ -23,13 +31,10 @@ namespace PersonelTakipSistemi_UI.Formlar.BolumEkle
             {
                 await bolumService.SEKle(new BolumEkleDTO() { BolumAd = txtBolumAd.Text });
 
-                dgwBolumler.DataSource = null;
-                dgwBolumler.DataSource = MapperConfig.Mapper.Map<List<BolumEkleDTO>>(await bolumService.SListele());
-
+                await BolumleriYukleAsync();
                 txtBolumAd.Text = "";
 
-                MessageBox.Show("Bölüm başarıyla eklendi", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information)
-;
+                MessageBox.Show("Bölüm başarıyla eklendi", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (ValidationException ex)
             {
@@ -44,14 +49,7 @@ namespace PersonelTakipSistemi_UI.Formlar.BolumEkle
 
         private async void BolumEkle_Load(object sender, EventArgs e)
         {
-            // form yüklendiğinde güncel bölümleri veritabanından çekler.
-            dgwBolumler.DataSource = MapperConfig.Mapper.Map<List<BolumEkleDTO>>(await bolumService.SListele());
-        }
-
-        private async void BolumlerForm_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            // yeni bir bölüm eklendiğinde ve bu form kapandığında eski formadki combobox'ın verileri güncellenir.
-            cmbBolumler.DataSource = await bolumService.SListele();
+            await BolumleriYukleAsync();
         }
     }
 }

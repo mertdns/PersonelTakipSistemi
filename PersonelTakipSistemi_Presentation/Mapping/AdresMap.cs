@@ -8,7 +8,9 @@ namespace PersonelTakipSistemi_Business.Mapping
     {
         public AdresMap()
         {
-            CreateMap<Adres, AdresEkleDTO>().ReverseMap();
+            CreateMap<Adres, AdresEkleDTO>()
+                .ReverseMap()
+                .ForMember(dest => dest.Ulke, opt => opt.MapFrom(src => string.IsNullOrWhiteSpace(src.Ulke) ? "Türkiye" : src.Ulke));
             CreateMap<Adres, AdresListDTO>().ReverseMap();
         }
     }

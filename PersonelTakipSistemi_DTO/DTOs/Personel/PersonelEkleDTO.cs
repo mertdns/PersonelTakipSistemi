@@ -8,6 +8,7 @@ namespace PersonelTakipSistemi_DTO.DTOs.Personel
         public string PersonelAd { get; set; }
         public string PersonelSoyad { get; set; }
         public decimal? PersonelMaas { get; set; }
-        public Guid? Id { get; set; }
+        public string? PersonelResimAd { get; set; }
+        public Guid? BolumId { get; set; }
     }
 }

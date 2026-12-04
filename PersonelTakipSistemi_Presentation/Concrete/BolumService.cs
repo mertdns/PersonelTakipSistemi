@@ -10,7 +10,16 @@ namespace PersonelTakipSistemi_Business.Concrete
 {
     public class BolumService : GenericService<Bolum>, IBolumService
     {
-        private readonly IBolumRepository bolumRepository = new BolumRepository();
+        private readonly IBolumRepository bolumRepository;
+
+        public BolumService() : this(new BolumRepository())
+        {
+        }
+
+        public BolumService(IBolumRepository bolumRepository) : base(bolumRepository)
+        {
+            this.bolumRepository = bolumRepository;
+        }
 
         public async Task<BolumListDTO> SEKle(BolumEkleDTO p)
         {
