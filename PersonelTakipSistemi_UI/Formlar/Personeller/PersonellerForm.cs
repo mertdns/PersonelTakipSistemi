@@ -3,6 +3,7 @@ using PersonelTakipSistemi_Business.Concrete;
 using PersonelTakipSistemi_DTO.DTOs.Adres;
 using PersonelTakipSistemi_DTO.DTOs.Personel;
 using PersonelTakipSistemi_UI.Formlar.Bolumler;
+using PersonelTakipSistemi_UI.Formlar.PersonelDetay;
 using System.ComponentModel.DataAnnotations;
 
 
@@ -28,12 +29,6 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
             {
                 cmbBolumler.SelectedValue = seciliBolumId;
             }
-        }
-
-        private async void Form1_Load(object sender, EventArgs e)
-        {
-            dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
-            await BolumleriYukleAsync();
         }
 
         private async void btnKaydet_Click(object sender, EventArgs e)
@@ -75,9 +70,33 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
 
         private async void btnYeniBolumOlustur_Click(object sender, EventArgs e)
         {
-            using var bolumlerForm = new BolumlerForm();
+            using BolumlerForm bolumlerForm = new BolumlerForm();
             bolumlerForm.ShowDialog();
             await BolumleriYukleAsync();
+        }
+
+        private async void dgwVeriler_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (dgwVeriler.CurrentRow is not null)
+            {
+                Guid personelId = Guid.Parse(dgwVeriler.CurrentRow.Cells["Id"].Value.ToString());
+                using PersonelDetayForm personelDetay = new PersonelDetayForm(
+                    await personelService.SId(personelId),
+                    bolumService
+                );
+                personelDetay.ShowDialog();
+            }
+        }
+
+        private async void PersonellerForm_Load(object sender, EventArgs e)
+        {
+            dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
+            await BolumleriYukleAsync();
+
+            if (dgwVeriler.Columns["Id"] is { } idKolonu)
+            {
+                idKolonu.Visible = false;
+            }
         }
     }
 }

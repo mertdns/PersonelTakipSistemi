@@ -1,3 +1,7 @@
+using PersonelTakipSistemi_Business.Abstract;
+using PersonelTakipSistemi_Business.Concrete;
+using PersonelTakipSistemi_DataAccess.Concrete;
+using PersonelTakipSistemi_Entites.Model;
 using PersonelTakipSistemi_UI.Formlar.Personeller;
 
 namespace PersonelTakipSistemi_UI

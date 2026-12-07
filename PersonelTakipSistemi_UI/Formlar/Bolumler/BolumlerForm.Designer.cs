@@ -74,7 +74,7 @@
             MaximizeBox = false;
             Name = "BolumlerForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Bölümler";
+            Text = "Bölüm İşlemleri";
             Load += BolumEkle_Load;
             ((System.ComponentModel.ISupportInitialize)dgwBolumler).EndInit();
             ResumeLayout(false);

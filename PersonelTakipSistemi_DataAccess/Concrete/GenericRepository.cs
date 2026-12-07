@@ -24,7 +24,7 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
             return p;
         }
 
-        public async Task<T> Id(Guid id)
+        public virtual async Task<T> Id(Guid id)
         {
             await using var context = ContextOlustur();
             return await context.Set<T>().FindAsync(id);

@@ -16,5 +16,13 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
                 .Include(x => x.Adres)
                 .ToListAsync();
         }
+
+        public async override Task<Personel> Id(Guid id)
+        {
+            await using var context = ContextOlustur();
+            return await context.Personeller.Include(x => x.Bolum)
+                .Include(x => x.Adres)
+                .SingleAsync(x => x.Id == id);
+        }
     }
 }

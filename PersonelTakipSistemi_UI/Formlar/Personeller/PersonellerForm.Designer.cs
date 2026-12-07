@@ -111,6 +111,7 @@
             dgwVeriler.Name = "dgwVeriler";
             dgwVeriler.Size = new Size(546, 586);
             dgwVeriler.TabIndex = 6;
+            dgwVeriler.CellDoubleClick += dgwVeriler_CellDoubleClick;
             // 
             // cmbBolumler
             // 
@@ -210,8 +211,8 @@
             MaximizeBox = false;
             Name = "PersonellerForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "+";
-            Load += Form1_Load;
+            Text = "Personel İşlemleri";
+            Load += PersonellerForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgwVeriler).EndInit();
             grbPersonelBilgileri.ResumeLayout(false);
             grbPersonelBilgileri.PerformLayout();
