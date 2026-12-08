@@ -25,6 +25,6 @@ namespace PersonelTakipSistemi_Entites.Model
         [ForeignKey(nameof(BolumId))]
         public Bolum Bolum { get; set; }
 
-        public Adres? Adres { get; set; }
+        public Adres Adres { get; set; }
     }
 }

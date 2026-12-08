@@ -71,19 +71,19 @@
             pnlUstBilgi.Controls.Add(chkDuzenle);
             pnlUstBilgi.Controls.Add(txtPersonelId);
             pnlUstBilgi.Controls.Add(lblPersonelId);
-            pnlUstBilgi.Location = new Point(12, 12);
+            pnlUstBilgi.Location = new Point(14, 16);
+            pnlUstBilgi.Margin = new Padding(3, 4, 3, 4);
             pnlUstBilgi.Name = "pnlUstBilgi";
-            pnlUstBilgi.Size = new Size(762, 42);
+            pnlUstBilgi.Size = new Size(871, 55);
             pnlUstBilgi.TabIndex = 0;
             // 
             // chkDuzenle
             // 
             chkDuzenle.AutoSize = true;
-            chkDuzenle.Checked = true;
-            chkDuzenle.CheckState = CheckState.Checked;
-            chkDuzenle.Location = new Point(625, 11);
+            chkDuzenle.Location = new Point(714, 15);
+            chkDuzenle.Margin = new Padding(3, 4, 3, 4);
             chkDuzenle.Name = "chkDuzenle";
-            chkDuzenle.Size = new Size(111, 19);
+            chkDuzenle.Size = new Size(138, 24);
             chkDuzenle.TabIndex = 2;
             chkDuzenle.Text = "Düzenlemeyi Aç";
             chkDuzenle.UseVisualStyleBackColor = true;
@@ -92,19 +92,20 @@
             // txtPersonelId
             // 
             txtPersonelId.BorderStyle = BorderStyle.None;
-            txtPersonelId.Location = new Point(87, 13);
+            txtPersonelId.Location = new Point(99, 17);
+            txtPersonelId.Margin = new Padding(3, 4, 3, 4);
             txtPersonelId.Name = "txtPersonelId";
             txtPersonelId.ReadOnly = true;
-            txtPersonelId.Size = new Size(270, 16);
+            txtPersonelId.Size = new Size(309, 20);
             txtPersonelId.TabIndex = 1;
             txtPersonelId.TabStop = false;
             // 
             // lblPersonelId
             // 
             lblPersonelId.AutoSize = true;
-            lblPersonelId.Location = new Point(12, 12);
+            lblPersonelId.Location = new Point(14, 16);
             lblPersonelId.Name = "lblPersonelId";
-            lblPersonelId.Size = new Size(72, 15);
+            lblPersonelId.Size = new Size(90, 20);
             lblPersonelId.TabIndex = 0;
             lblPersonelId.Text = "Personel ID :";
             // 
@@ -121,35 +122,41 @@
             grpPersonel.Controls.Add(lblBolum);
             grpPersonel.Controls.Add(lblSoyad);
             grpPersonel.Controls.Add(lblAd);
-            grpPersonel.Location = new Point(12, 64);
+            grpPersonel.Enabled = false;
+            grpPersonel.Location = new Point(14, 85);
+            grpPersonel.Margin = new Padding(3, 4, 3, 4);
             grpPersonel.Name = "grpPersonel";
-            grpPersonel.Size = new Size(410, 260);
+            grpPersonel.Padding = new Padding(3, 4, 3, 4);
+            grpPersonel.Size = new Size(469, 347);
             grpPersonel.TabIndex = 1;
             grpPersonel.TabStop = false;
             grpPersonel.Text = "Personel Bilgileri";
             // 
             // txtMaas
             // 
-            txtMaas.Location = new Point(85, 143);
+            txtMaas.Location = new Point(97, 191);
+            txtMaas.Margin = new Padding(3, 4, 3, 4);
             txtMaas.MaxLength = 50;
             txtMaas.Name = "txtMaas";
-            txtMaas.Size = new Size(175, 23);
+            txtMaas.Size = new Size(199, 27);
             txtMaas.TabIndex = 6;
             // 
             // btnResimTemizle
             // 
-            btnResimTemizle.Location = new Point(278, 207);
+            btnResimTemizle.Location = new Point(318, 276);
+            btnResimTemizle.Margin = new Padding(3, 4, 3, 4);
             btnResimTemizle.Name = "btnResimTemizle";
-            btnResimTemizle.Size = new Size(115, 26);
+            btnResimTemizle.Size = new Size(131, 35);
             btnResimTemizle.TabIndex = 10;
             btnResimTemizle.Text = "Fotoğrafı Kaldır";
             btnResimTemizle.UseVisualStyleBackColor = true;
             // 
             // btnResimSec
             // 
-            btnResimSec.Location = new Point(278, 175);
+            btnResimSec.Location = new Point(318, 233);
+            btnResimSec.Margin = new Padding(3, 4, 3, 4);
             btnResimSec.Name = "btnResimSec";
-            btnResimSec.Size = new Size(115, 26);
+            btnResimSec.Size = new Size(131, 35);
             btnResimSec.TabIndex = 9;
             btnResimSec.Text = "Fotoğraf Değiştir";
             btnResimSec.UseVisualStyleBackColor = true;
@@ -157,9 +164,10 @@
             // pbPersonelResim
             // 
             pbPersonelResim.BorderStyle = BorderStyle.FixedSingle;
-            pbPersonelResim.Location = new Point(278, 29);
+            pbPersonelResim.Location = new Point(318, 39);
+            pbPersonelResim.Margin = new Padding(3, 4, 3, 4);
             pbPersonelResim.Name = "pbPersonelResim";
-            pbPersonelResim.Size = new Size(115, 138);
+            pbPersonelResim.Size = new Size(131, 183);
             pbPersonelResim.SizeMode = PictureBoxSizeMode.Zoom;
             pbPersonelResim.TabIndex = 8;
             pbPersonelResim.TabStop = false;
@@ -168,60 +176,63 @@
             // 
             cmbBolumler.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbBolumler.FormattingEnabled = true;
-            cmbBolumler.Location = new Point(85, 105);
+            cmbBolumler.Location = new Point(97, 140);
+            cmbBolumler.Margin = new Padding(3, 4, 3, 4);
             cmbBolumler.Name = "cmbBolumler";
-            cmbBolumler.Size = new Size(175, 23);
+            cmbBolumler.Size = new Size(199, 28);
             cmbBolumler.TabIndex = 5;
             // 
             // txtSoyad
             // 
-            txtSoyad.Location = new Point(85, 67);
+            txtSoyad.Location = new Point(97, 89);
+            txtSoyad.Margin = new Padding(3, 4, 3, 4);
             txtSoyad.MaxLength = 50;
             txtSoyad.Name = "txtSoyad";
-            txtSoyad.Size = new Size(175, 23);
+            txtSoyad.Size = new Size(199, 27);
             txtSoyad.TabIndex = 3;
             // 
             // txtAd
             // 
-            txtAd.Location = new Point(85, 29);
+            txtAd.Location = new Point(97, 39);
+            txtAd.Margin = new Padding(3, 4, 3, 4);
             txtAd.MaxLength = 50;
             txtAd.Name = "txtAd";
-            txtAd.Size = new Size(175, 23);
+            txtAd.Size = new Size(199, 27);
             txtAd.TabIndex = 1;
             // 
             // lblMaas
             // 
             lblMaas.AutoSize = true;
-            lblMaas.Location = new Point(15, 146);
+            lblMaas.Location = new Point(17, 195);
             lblMaas.Name = "lblMaas";
-            lblMaas.Size = new Size(41, 15);
+            lblMaas.Size = new Size(51, 20);
             lblMaas.TabIndex = 6;
             lblMaas.Text = "Maaş :";
             // 
             // lblBolum
             // 
             lblBolum.AutoSize = true;
-            lblBolum.Location = new Point(15, 108);
+            lblBolum.Location = new Point(17, 144);
             lblBolum.Name = "lblBolum";
-            lblBolum.Size = new Size(48, 15);
+            lblBolum.Size = new Size(59, 20);
             lblBolum.TabIndex = 4;
             lblBolum.Text = "Bölüm :";
             // 
             // lblSoyad
             // 
             lblSoyad.AutoSize = true;
-            lblSoyad.Location = new Point(15, 70);
+            lblSoyad.Location = new Point(17, 93);
             lblSoyad.Name = "lblSoyad";
-            lblSoyad.Size = new Size(45, 15);
+            lblSoyad.Size = new Size(57, 20);
             lblSoyad.TabIndex = 2;
             lblSoyad.Text = "Soyad :";
             // 
             // lblAd
             // 
             lblAd.AutoSize = true;
-            lblAd.Location = new Point(15, 32);
+            lblAd.Location = new Point(17, 43);
             lblAd.Name = "lblAd";
-            lblAd.Size = new Size(28, 15);
+            lblAd.Size = new Size(35, 20);
             lblAd.TabIndex = 0;
             lblAd.Text = "Ad :";
             // 
@@ -237,97 +248,105 @@
             grpAdres.Controls.Add(lblIlce);
             grpAdres.Controls.Add(lblIl);
             grpAdres.Controls.Add(lblUlke);
-            grpAdres.Location = new Point(434, 64);
+            grpAdres.Enabled = false;
+            grpAdres.Location = new Point(496, 85);
+            grpAdres.Margin = new Padding(3, 4, 3, 4);
             grpAdres.Name = "grpAdres";
-            grpAdres.Size = new Size(340, 260);
+            grpAdres.Padding = new Padding(3, 4, 3, 4);
+            grpAdres.Size = new Size(389, 347);
             grpAdres.TabIndex = 2;
             grpAdres.TabStop = false;
             grpAdres.Text = "Adres Bilgileri";
             // 
             // txtDetay
             // 
-            txtDetay.Location = new Point(85, 165);
+            txtDetay.Location = new Point(97, 220);
+            txtDetay.Margin = new Padding(3, 4, 3, 4);
             txtDetay.MaxLength = 250;
             txtDetay.Multiline = true;
             txtDetay.Name = "txtDetay";
             txtDetay.ScrollBars = ScrollBars.Vertical;
-            txtDetay.Size = new Size(235, 75);
+            txtDetay.Size = new Size(268, 99);
             txtDetay.TabIndex = 9;
             // 
             // txtMahalle
             // 
-            txtMahalle.Location = new Point(85, 131);
+            txtMahalle.Location = new Point(97, 175);
+            txtMahalle.Margin = new Padding(3, 4, 3, 4);
             txtMahalle.MaxLength = 50;
             txtMahalle.Name = "txtMahalle";
-            txtMahalle.Size = new Size(235, 23);
+            txtMahalle.Size = new Size(268, 27);
             txtMahalle.TabIndex = 7;
             // 
             // txtIlce
             // 
-            txtIlce.Location = new Point(85, 97);
+            txtIlce.Location = new Point(97, 129);
+            txtIlce.Margin = new Padding(3, 4, 3, 4);
             txtIlce.MaxLength = 50;
             txtIlce.Name = "txtIlce";
-            txtIlce.Size = new Size(235, 23);
+            txtIlce.Size = new Size(268, 27);
             txtIlce.TabIndex = 5;
             // 
             // txtIl
             // 
-            txtIl.Location = new Point(85, 63);
+            txtIl.Location = new Point(97, 84);
+            txtIl.Margin = new Padding(3, 4, 3, 4);
             txtIl.MaxLength = 50;
             txtIl.Name = "txtIl";
-            txtIl.Size = new Size(235, 23);
+            txtIl.Size = new Size(268, 27);
             txtIl.TabIndex = 3;
             // 
             // txtUlke
             // 
-            txtUlke.Location = new Point(85, 29);
+            txtUlke.Location = new Point(97, 39);
+            txtUlke.Margin = new Padding(3, 4, 3, 4);
             txtUlke.MaxLength = 50;
             txtUlke.Name = "txtUlke";
-            txtUlke.Size = new Size(235, 23);
+            txtUlke.Size = new Size(268, 27);
             txtUlke.TabIndex = 1;
             // 
             // lblDetay
             // 
             lblDetay.AutoSize = true;
-            lblDetay.Location = new Point(15, 168);
+            lblDetay.Location = new Point(17, 224);
             lblDetay.Name = "lblDetay";
-            lblDetay.Size = new Size(43, 15);
+            lblDetay.Size = new Size(55, 20);
             lblDetay.TabIndex = 8;
             lblDetay.Text = "Detay :";
             // 
             // lblMahalle
             // 
             lblMahalle.AutoSize = true;
-            lblMahalle.Location = new Point(15, 134);
+            lblMahalle.Location = new Point(17, 179);
             lblMahalle.Name = "lblMahalle";
-            lblMahalle.Size = new Size(55, 15);
+            lblMahalle.Size = new Size(69, 20);
             lblMahalle.TabIndex = 6;
             lblMahalle.Text = "Mahalle :";
             // 
             // lblIlce
             // 
             lblIlce.AutoSize = true;
-            lblIlce.Location = new Point(15, 100);
+            lblIlce.Location = new Point(17, 133);
             lblIlce.Name = "lblIlce";
-            lblIlce.Size = new Size(31, 15);
+            lblIlce.Size = new Size(39, 20);
             lblIlce.TabIndex = 4;
             lblIlce.Text = "İlçe :";
             // 
             // lblIl
             // 
             lblIl.AutoSize = true;
-            lblIl.Location = new Point(15, 66);
+            lblIl.Location = new Point(17, 88);
             lblIl.Name = "lblIl";
-            lblIl.Size = new Size(19, 15);
+            lblIl.Size = new Size(24, 20);
             lblIl.TabIndex = 2;
             lblIl.Text = "İl :";
             // 
             // lblUlke
             // 
             lblUlke.AutoSize = true;
-            lblUlke.Location = new Point(15, 32);
+            lblUlke.Location = new Point(17, 43);
             lblUlke.Name = "lblUlke";
-            lblUlke.Size = new Size(36, 15);
+            lblUlke.Size = new Size(45, 20);
             lblUlke.TabIndex = 0;
             lblUlke.Text = "Ülke :";
             // 
@@ -336,19 +355,22 @@
             btnSil.BackColor = Color.Firebrick;
             btnSil.FlatStyle = FlatStyle.Flat;
             btnSil.ForeColor = Color.White;
-            btnSil.Location = new Point(12, 338);
+            btnSil.Location = new Point(14, 451);
+            btnSil.Margin = new Padding(3, 4, 3, 4);
             btnSil.Name = "btnSil";
-            btnSil.Size = new Size(115, 32);
+            btnSil.Size = new Size(131, 43);
             btnSil.TabIndex = 3;
             btnSil.Text = "Personeli Sil";
             btnSil.UseVisualStyleBackColor = false;
+            btnSil.Click += btnSil_Click;
             // 
             // btnGuncelle
             // 
             btnGuncelle.Enabled = false;
-            btnGuncelle.Location = new Point(558, 338);
+            btnGuncelle.Location = new Point(638, 451);
+            btnGuncelle.Margin = new Padding(3, 4, 3, 4);
             btnGuncelle.Name = "btnGuncelle";
-            btnGuncelle.Size = new Size(105, 32);
+            btnGuncelle.Size = new Size(120, 43);
             btnGuncelle.TabIndex = 4;
             btnGuncelle.Text = "Güncelle";
             btnGuncelle.UseVisualStyleBackColor = true;
@@ -356,9 +378,10 @@
             // btnKapat
             // 
             btnKapat.DialogResult = DialogResult.Cancel;
-            btnKapat.Location = new Point(669, 338);
+            btnKapat.Location = new Point(765, 451);
+            btnKapat.Margin = new Padding(3, 4, 3, 4);
             btnKapat.Name = "btnKapat";
-            btnKapat.Size = new Size(105, 32);
+            btnKapat.Size = new Size(120, 43);
             btnKapat.TabIndex = 5;
             btnKapat.Text = "Kapat";
             btnKapat.UseVisualStyleBackColor = true;
@@ -372,10 +395,10 @@
             // PersonelDetayForm
             // 
             AcceptButton = btnGuncelle;
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnKapat;
-            ClientSize = new Size(786, 384);
+            ClientSize = new Size(898, 512);
             Controls.Add(btnKapat);
             Controls.Add(btnGuncelle);
             Controls.Add(btnSil);
@@ -383,6 +406,7 @@
             Controls.Add(grpPersonel);
             Controls.Add(pnlUstBilgi);
             FormBorderStyle = FormBorderStyle.FixedDialog;
+            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "PersonelDetayForm";

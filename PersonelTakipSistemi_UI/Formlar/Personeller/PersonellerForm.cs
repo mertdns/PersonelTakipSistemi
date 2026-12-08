@@ -82,9 +82,12 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
                 Guid personelId = Guid.Parse(dgwVeriler.CurrentRow.Cells["Id"].Value.ToString());
                 using PersonelDetayForm personelDetay = new PersonelDetayForm(
                     await personelService.SId(personelId),
-                    bolumService
+                    bolumService,
+                    personelService
                 );
                 personelDetay.ShowDialog();
+                dgwVeriler.DataSource = null;
+                dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
             }
         }
 
