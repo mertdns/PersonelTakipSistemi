@@ -21,6 +21,9 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
 
         private async void btnKaydet_Click(object sender, EventArgs e)
         {
+            string? kaydedilenResimAdi = null;
+            bool kayitBasarili = false;
+
             try
             {
                 var personelDto = new PersonelEkleDTO()
@@ -31,10 +34,10 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
                     BolumId = cmbBolumler.SelectedValue != null && Guid.TryParse(cmbBolumler.SelectedValue.ToString(), out Guid bolumId) ? bolumId : null
                 };
 
-                if (ofdResim.FileName != "" && ofdResim.FileName != null && File.Exists(ofdResim.FileName))
+                if (!string.IsNullOrWhiteSpace(ofdResim.FileName) && File.Exists(ofdResim.FileName))
                 {
-                    personelDto.PersonelResimAd = Path.GetFileName(ofdResim.FileName);
-                    PersonelResimHelper.SeciliResmiKaydet(ofdResim, pcbPersonelResim);
+                    kaydedilenResimAdi = PersonelResimHelper.SeciliResmiKaydet(ofdResim, pcbPersonelResim);
+                    personelDto.PersonelResimAd = kaydedilenResimAdi;
                 }
 
                 var adresDto = new AdresEkleDTO()
@@ -46,6 +49,7 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
                 };
 
                 await personelService.SEKle(personelDto, adresDto);
+                kayitBasarili = true;
 
                 MessageBox.Show("Personel başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -54,6 +58,8 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
 
                 // Kayıt başarılı olursa değerleri sıfırla
                 pcbPersonelResim.ImageLocation = null;
+                ofdResim.FileName = null;
+
                 TextBoxHelper.MetinKutulariniTemizle(txtAd, txtSoyad, txtMaas, txtSehir, txtIlce, txtMahalle, rctAdresDetay);
             }
             catch (ValidationException ex)
@@ -63,6 +69,16 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
             catch (Exception ex)
             {
                 MessageBox.Show("Beklenmeyen bir hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (!kayitBasarili && kaydedilenResimAdi is not null)
+                {
+                    PersonelResimHelper.Sil(kaydedilenResimAdi);
+
+                    // resim kopyası silindikten sorna kaybolmaması için openfiledialog taki asıl dosyaya bağladık.
+                    pcbPersonelResim.ImageLocation = ofdResim.FileName;
+                }
             }
         }
 
@@ -115,6 +131,7 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
         private void btnResimTemizle_Click(object sender, EventArgs e)
         {
             pcbPersonelResim.ImageLocation = null;
+            ofdResim.FileName = null;
         }
     }
 }

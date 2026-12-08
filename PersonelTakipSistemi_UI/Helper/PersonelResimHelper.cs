@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
 
 namespace PersonelTakipSistemi_UI.Helper
 {
@@ -15,7 +13,7 @@ namespace PersonelTakipSistemi_UI.Helper
 
             Directory.CreateDirectory(HedefKlasor);
 
-            string yeniDosyaAdi = $"{Guid.NewGuid()}-{Path.GetFileNameWithoutExtension(ofd.FileName)}{Path.GetExtension(ofd.FileName)}";
+            string yeniDosyaAdi = $"{Guid.NewGuid()}-{Path.GetFileName(ofd.FileName)}";
             string tamKayitYolu = Path.Combine(HedefKlasor, yeniDosyaAdi);
 
             File.Copy(ofd.FileName, tamKayitYolu, overwrite: true);
