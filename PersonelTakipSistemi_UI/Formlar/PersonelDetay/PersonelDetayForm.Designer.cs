@@ -36,7 +36,7 @@
             txtMaas = new TextBox();
             btnResimTemizle = new Button();
             btnResimSec = new Button();
-            pbPersonelResim = new PictureBox();
+            pcbPersonelResim = new PictureBox();
             cmbBolumler = new ComboBox();
             txtSoyad = new TextBox();
             txtAd = new TextBox();
@@ -61,7 +61,7 @@
             ofdResim = new OpenFileDialog();
             pnlUstBilgi.SuspendLayout();
             grpPersonel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pbPersonelResim).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pcbPersonelResim).BeginInit();
             grpAdres.SuspendLayout();
             SuspendLayout();
             // 
@@ -114,7 +114,7 @@
             grpPersonel.Controls.Add(txtMaas);
             grpPersonel.Controls.Add(btnResimTemizle);
             grpPersonel.Controls.Add(btnResimSec);
-            grpPersonel.Controls.Add(pbPersonelResim);
+            grpPersonel.Controls.Add(pcbPersonelResim);
             grpPersonel.Controls.Add(cmbBolumler);
             grpPersonel.Controls.Add(txtSoyad);
             grpPersonel.Controls.Add(txtAd);
@@ -161,16 +161,16 @@
             btnResimSec.Text = "Fotoğraf Değiştir";
             btnResimSec.UseVisualStyleBackColor = true;
             // 
-            // pbPersonelResim
+            // pcbPersonelResim
             // 
-            pbPersonelResim.BorderStyle = BorderStyle.FixedSingle;
-            pbPersonelResim.Location = new Point(318, 39);
-            pbPersonelResim.Margin = new Padding(3, 4, 3, 4);
-            pbPersonelResim.Name = "pbPersonelResim";
-            pbPersonelResim.Size = new Size(131, 183);
-            pbPersonelResim.SizeMode = PictureBoxSizeMode.Zoom;
-            pbPersonelResim.TabIndex = 8;
-            pbPersonelResim.TabStop = false;
+            pcbPersonelResim.BorderStyle = BorderStyle.FixedSingle;
+            pcbPersonelResim.Location = new Point(318, 39);
+            pcbPersonelResim.Margin = new Padding(3, 4, 3, 4);
+            pcbPersonelResim.Name = "pcbPersonelResim";
+            pcbPersonelResim.Size = new Size(131, 183);
+            pcbPersonelResim.SizeMode = PictureBoxSizeMode.Zoom;
+            pcbPersonelResim.TabIndex = 8;
+            pcbPersonelResim.TabStop = false;
             // 
             // cmbBolumler
             // 
@@ -389,7 +389,7 @@
             // 
             // ofdResim
             // 
-            ofdResim.Filter = "Resim Dosyaları|.jpg;.jpeg;.png";
+            ofdResim.Filter = "Resim Dosyaları|*.jpg;*.jpeg;*.png;*.bmp";
             ofdResim.Title = "Personel Fotoğrafı Seç";
             // 
             // PersonelDetayForm
@@ -417,7 +417,7 @@
             pnlUstBilgi.PerformLayout();
             grpPersonel.ResumeLayout(false);
             grpPersonel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pbPersonelResim).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pcbPersonelResim).EndInit();
             grpAdres.ResumeLayout(false);
             grpAdres.PerformLayout();
             ResumeLayout(false);
@@ -437,7 +437,7 @@
         private System.Windows.Forms.Label lblBolum;
         private System.Windows.Forms.ComboBox cmbBolumler;
         private System.Windows.Forms.Label lblMaas;
-        private System.Windows.Forms.PictureBox pbPersonelResim;
+        private System.Windows.Forms.PictureBox pcbPersonelResim;
         private System.Windows.Forms.Button btnResimSec;
         private System.Windows.Forms.Button btnResimTemizle;
         private System.Windows.Forms.GroupBox grpAdres;

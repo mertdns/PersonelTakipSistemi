@@ -4,8 +4,8 @@ using PersonelTakipSistemi_DTO.DTOs.Adres;
 using PersonelTakipSistemi_DTO.DTOs.Personel;
 using PersonelTakipSistemi_UI.Formlar.Bolumler;
 using PersonelTakipSistemi_UI.Formlar.PersonelDetay;
+using PersonelTakipSistemi_UI.Helper;
 using System.ComponentModel.DataAnnotations;
-
 
 namespace PersonelTakipSistemi_UI.Formlar.Personeller
 {
@@ -19,18 +19,6 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
             InitializeComponent();
         }
 
-        private async Task BolumleriYukleAsync()
-        {
-            var seciliBolumId = cmbBolumler.SelectedValue;
-            cmbBolumler.DisplayMember = "BolumAd";
-            cmbBolumler.ValueMember = "Id";
-            cmbBolumler.DataSource = await bolumService.SListele();
-            if (seciliBolumId != null)
-            {
-                cmbBolumler.SelectedValue = seciliBolumId;
-            }
-        }
-
         private async void btnKaydet_Click(object sender, EventArgs e)
         {
             try
@@ -42,6 +30,12 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
                     PersonelMaas = decimal.TryParse(txtMaas.Text, out decimal maas) ? maas : null,
                     BolumId = cmbBolumler.SelectedValue != null && Guid.TryParse(cmbBolumler.SelectedValue.ToString(), out Guid bolumId) ? bolumId : null
                 };
+
+                if (ofdResim.FileName != "" && ofdResim.FileName != null && File.Exists(ofdResim.FileName))
+                {
+                    personelDto.PersonelResimAd = Path.GetFileName(ofdResim.FileName);
+                    PersonelResimHelper.SeciliResmiKaydet(ofdResim, pcbPersonelResim);
+                }
 
                 var adresDto = new AdresEkleDTO()
                 {
@@ -57,6 +51,10 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
 
                 dgwVeriler.DataSource = null;
                 dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
+
+                // Kayıt başarılı olursa değerleri sıfırla
+                pcbPersonelResim.ImageLocation = null;
+                TextBoxHelper.MetinKutulariniTemizle(txtAd, txtSoyad, txtMaas, txtSehir, txtIlce, txtMahalle, rctAdresDetay);
             }
             catch (ValidationException ex)
             {
@@ -72,7 +70,7 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
         {
             using BolumlerForm bolumlerForm = new BolumlerForm();
             bolumlerForm.ShowDialog();
-            await BolumleriYukleAsync();
+            await BolumHelper.BolumleriYukleAsync(cmbBolumler, bolumService);
         }
 
         private async void dgwVeriler_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -94,12 +92,29 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
         private async void PersonellerForm_Load(object sender, EventArgs e)
         {
             dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
-            await BolumleriYukleAsync();
+            await BolumHelper.BolumleriYukleAsync(cmbBolumler, bolumService);
 
             if (dgwVeriler.Columns["Id"] is { } idKolonu)
             {
                 idKolonu.Visible = false;
             }
+        }
+
+        private void btnResimSec_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                PersonelResimHelper.ResimSec(ofdResim, pcbPersonelResim);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("resim seçerken bir hata oluştu " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnResimTemizle_Click(object sender, EventArgs e)
+        {
+            pcbPersonelResim.ImageLocation = null;
         }
     }
 }

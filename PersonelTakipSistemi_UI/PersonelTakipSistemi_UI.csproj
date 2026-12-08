@@ -20,8 +20,4 @@
     <ProjectReference Include="..\PersonelTakipSistemi_Presentation\PersonelTakipSistemi_Business.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Resources\Personel\ProfileImages\" />
-  </ItemGroup>
-
 </Project>
