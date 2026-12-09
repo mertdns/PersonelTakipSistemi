@@ -1,8 +1,12 @@
+using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 using PersonelTakipSistemi_Business.Abstract;
 using PersonelTakipSistemi_Business.Concrete;
+using PersonelTakipSistemi_DTO.DTOs.Adres;
 using PersonelTakipSistemi_DTO.DTOs.Bolum;
+using PersonelTakipSistemi_DTO.DTOs.Personel;
 using PersonelTakipSistemi_Entites.Model;
 using PersonelTakipSistemi_UI.Helper;
+using System.ComponentModel.DataAnnotations;
 
 namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
 {
@@ -52,7 +56,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
                 Ilce: txtIlce.Text,
                 Mahalle: txtMahalle.Text,
                 Detay: txtDetay.Text,
-                ResimYolu: this.personel.PersonelResimAd
+                ResimYolu: this.seciliResimYolu
             );
         }
 
@@ -81,6 +85,10 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             if (personel.PersonelResimAd is { } personelResimAd)
             {
                 PersonelResimHelper.Goster(pcbPersonelResim, personelResimAd);
+            }
+            else
+            {
+                btnResimTemizle.Enabled = false;
             }
         }
 
@@ -131,7 +139,13 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
 
         private void btnResimTemizle_Click(object sender, EventArgs e)
         {
+            ofdResim.FileName = string.Empty;
+            this.seciliResimYolu = null;
+            pcbPersonelResim.ImageLocation = null;
 
+            AlanlarDegisti(sender, e);
+
+            btnResimTemizle.Enabled = false;
         }
 
         // tüm girdi kutularından en az bir tanesi değiştiğinde bu ortak event tetiklenir
@@ -145,6 +159,95 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
 
             this.aktifFormDurumu = DurumOlustur();
             btnGuncelle.Enabled = (this.aktifFormDurumu != this.ilkFOrmDurumu);
+        }
+
+        private async void btnGuncelle_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string eskiResimAdi = this.personel.PersonelResimAd;
+                string veritabaninaYazilacakResimAdi = eskiResimAdi;
+                bool resimTemizlendi = false;
+
+                // a: resim tamamen temizlendiyse
+                if (this.seciliResimYolu == null && eskiResimAdi != null)
+                {
+                    veritabaninaYazilacakResimAdi = null;
+                    resimTemizlendi = true;
+                }
+                // b: Yeni bir resim seçildiyse
+                else if (this.seciliResimYolu != null && this.seciliResimYolu != eskiResimAdi)
+                {
+                    veritabaninaYazilacakResimAdi = PersonelResimHelper.SeciliResmiKaydet(ofdResim, pcbPersonelResim);
+                }
+
+                var personelGuncelleDto = new PersonelGuncelleDTO()
+                {
+                    PersonelAd = this.aktifFormDurumu.Ad,
+                    PersonelSoyad = this.aktifFormDurumu.Soyad,
+                    GuncellenmeTarih = DateTime.Now,
+                    BolumId = this.aktifFormDurumu.BolumId,
+                    PersonelMaas = this.aktifFormDurumu.Maas,
+                    PersonelResimAd = veritabaninaYazilacakResimAdi,
+                    Adres = new AdresGuncelleDTO()
+                    {
+                        Ulke = this.aktifFormDurumu.Ulke,
+                        Il = this.aktifFormDurumu.Il,
+                        Ilce = this.aktifFormDurumu.Ilce,
+                        Detay = this.aktifFormDurumu.Detay,
+                        Mahalle = this.aktifFormDurumu.Mahalle,
+                        GuncellenmeTarih = DateTime.Now
+                    }
+                };
+
+                await personelService.SGuncelle(this.personel.Id, personelGuncelleDto);
+
+                // veritabanı güncellendikten sonra eski resmi diskten temizle
+                if (resimTemizlendi || (eskiResimAdi != null && eskiResimAdi != veritabaninaYazilacakResimAdi))
+                {
+                    PersonelResimHelper.Sil(eskiResimAdi);
+                }
+
+                // Form durumunu sıfırla
+                this.personel.PersonelResimAd = veritabaninaYazilacakResimAdi;
+                this.seciliResimYolu = veritabaninaYazilacakResimAdi;
+                this.ilkFOrmDurumu = DurumOlustur();
+                btnGuncelle.Enabled = false;
+
+                MessageBox.Show("Personel bilgileri güncellendi", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (ValidationException ex)
+            {
+                MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnResimSec_Click(object sender, EventArgs e)
+        {
+            PersonelResimHelper.ResimSec(ofdResim, pcbPersonelResim);
+
+            // Kullanıcı dosya seçtiyse (İptal'e basmadıysa)
+            if (!string.IsNullOrWhiteSpace(ofdResim.FileName))
+            {
+                this.seciliResimYolu = Path.GetFileName(ofdResim.FileName);
+                AlanlarDegisti(sender, e);
+            }
+        }
+
+        private void ofdResim_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(( (OpenFileDialog) sender).FileName))
+            {
+                btnResimTemizle.Enabled = false;
+            }
+            else
+            {
+                btnResimTemizle.Enabled = true;
+            }
         }
     }
 }

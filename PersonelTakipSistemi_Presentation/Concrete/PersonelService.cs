@@ -89,6 +89,7 @@ namespace PersonelTakipSistemi_Business.Concrete
             // Eski Bolum nesnesi yeni BolumId ile çakışmasın diye sıfırlanır.
             mevcutPersonel.Bolum = null!;
             MapperConfig.Mapper.Map(p, mevcutPersonel);
+            mevcutPersonel.Id = id;
 
             await personelRepository.Guncelle(mevcutPersonel);
         }

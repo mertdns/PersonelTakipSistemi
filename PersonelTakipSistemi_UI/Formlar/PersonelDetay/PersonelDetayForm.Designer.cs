@@ -162,6 +162,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             btnResimSec.TabIndex = 9;
             btnResimSec.Text = "Fotoğraf Değiştir";
             btnResimSec.UseVisualStyleBackColor = true;
+            btnResimSec.Click += btnResimSec_Click;
             // 
             // pcbPersonelResim
             // 
@@ -376,6 +377,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             // 
             // btnGuncelle
             // 
+            btnGuncelle.Enabled = false;
             btnGuncelle.Location = new Point(638, 451);
             btnGuncelle.Margin = new Padding(3, 4, 3, 4);
             btnGuncelle.Name = "btnGuncelle";
@@ -383,7 +385,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             btnGuncelle.TabIndex = 4;
             btnGuncelle.Text = "Güncelle";
             btnGuncelle.UseVisualStyleBackColor = true;
-            btnGuncelle.Enabled = false;
+            btnGuncelle.Click += btnGuncelle_Click;
             // 
             // btnKapat
             // 
@@ -401,6 +403,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             // 
             ofdResim.Filter = "Resim Dosyaları|*.jpg;*.jpeg;*.png;*.bmp";
             ofdResim.Title = "Personel Fotoğrafı Seç";
+            ofdResim.FileOk += ofdResim_FileOk;
             // 
             // PersonelDetayForm
             // 

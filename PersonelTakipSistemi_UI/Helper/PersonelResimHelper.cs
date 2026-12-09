@@ -54,5 +54,24 @@ namespace PersonelTakipSistemi_UI.Helper
             if (File.Exists(tamYol))
                 File.Delete(tamYol);
         }
+
+        public static string? Guncelle(string eskiDosyaAdi, OpenFileDialog ofd, PictureBox pcb, bool dosyaSecilsin)
+        {
+            if (dosyaSecilsin)
+            {
+                if (ofd.ShowDialog() != DialogResult.OK)
+                    return eskiDosyaAdi;
+            }
+
+            string yeniDosyaAdi = SeciliResmiKaydet(ofd, pcb);
+
+            // yeni resim başarıyla kaydedildiyse ve eskisi varsa, eskiyi diskten sil
+            if (yeniDosyaAdi != null && !string.IsNullOrWhiteSpace(eskiDosyaAdi))
+            {
+                Sil(eskiDosyaAdi);
+            }
+
+            return yeniDosyaAdi;
+        }
     }
 }

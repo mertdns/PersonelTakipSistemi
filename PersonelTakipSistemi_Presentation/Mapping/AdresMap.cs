@@ -16,6 +16,7 @@ namespace PersonelTakipSistemi_Business.Mapping
 
             CreateMap<Adres, AdresGuncelleDTO>()
                 .ReverseMap()
+                .ForMember(dest => dest.Id, opt => opt.Ignore()) // Mevcut adresin Id'sini bozmaz
                 .ForMember(dest => dest.Ulke, opt => opt.MapFrom(src => string.IsNullOrWhiteSpace(src.Ulke) ? "Türkiye" : src.Ulke));
         }
     }
