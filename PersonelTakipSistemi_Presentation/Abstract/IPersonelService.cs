@@ -9,5 +9,6 @@ namespace PersonelTakipSistemi_Business.Abstract
         Task<List<PersonelListDTO>> SGetPersonellerWithBolumAsync();
         Task<(PersonelListDTO, Guid)> SEKle(PersonelEkleDTO p);
         Task<(PersonelListDTO, Guid)> SEKle(PersonelEkleDTO p, AdresEkleDTO adres);
+        Task SGuncelle(Guid id, PersonelGuncelleDTO p);
     }
 }

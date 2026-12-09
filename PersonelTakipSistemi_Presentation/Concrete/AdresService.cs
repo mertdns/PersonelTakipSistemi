@@ -21,18 +21,24 @@ namespace PersonelTakipSistemi_Business.Concrete
             this.adresRepository = adresRepository;
         }
 
-        public void Dogrula(AdresEkleDTO adresDto)
+        private static void DogrulaAlanlar(string? il, string? ilce, string? mahalle, string? detay)
         {
-            if (string.IsNullOrWhiteSpace(adresDto.Il) || string.IsNullOrWhiteSpace(adresDto.Ilce))
+            if (string.IsNullOrWhiteSpace(il) || string.IsNullOrWhiteSpace(ilce))
             {
                 throw new ValidationException("Personel adresinde il ve ilçe değerleri zorunlu.");
             }
 
-            if (string.IsNullOrWhiteSpace(adresDto.Detay) || string.IsNullOrWhiteSpace(adresDto.Mahalle))
+            if (string.IsNullOrWhiteSpace(detay) || string.IsNullOrWhiteSpace(mahalle))
             {
                 throw new ValidationException("Personel adresinde mahalle ve detay bilgisi zorunlu.");
             }
         }
+
+        public void Dogrula(AdresEkleDTO adresDto)
+            => DogrulaAlanlar(adresDto.Il, adresDto.Ilce, adresDto.Mahalle, adresDto.Detay);
+
+        public void Dogrula(AdresGuncelleDTO adresDto)
+            => DogrulaAlanlar(adresDto.Il, adresDto.Ilce, adresDto.Mahalle, adresDto.Detay);
 
         public async Task<(AdresListDTO, Guid)> SEKle(AdresEkleDTO adresDto, Guid personelId)
         {

@@ -21,6 +21,8 @@ namespace PersonelTakipSistemi_Business.Mapping
                 .ReverseMap()
                 .ForMember(dest => dest.Bolum, opt => opt.Ignore())
                 .ForMember(dest => dest.Adres, opt => opt.Ignore());
+
+            CreateMap<Personel, PersonelGuncelleDTO>().ReverseMap();
         }
     }
 }

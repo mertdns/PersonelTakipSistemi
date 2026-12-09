@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PersonelTakipSistemi_DataAccess.Context;
 using PersonelTakipSistemi_DataAccess.Repoistory;
 using PersonelTakipSistemi_Entites.Model;
 

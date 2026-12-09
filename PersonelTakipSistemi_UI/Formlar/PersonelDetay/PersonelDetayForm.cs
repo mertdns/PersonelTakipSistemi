@@ -1,5 +1,6 @@
-﻿using PersonelTakipSistemi_Business.Abstract;
+using PersonelTakipSistemi_Business.Abstract;
 using PersonelTakipSistemi_Business.Concrete;
+using PersonelTakipSistemi_DTO.DTOs.Bolum;
 using PersonelTakipSistemi_Entites.Model;
 using PersonelTakipSistemi_UI.Helper;
 
@@ -9,7 +10,10 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
     {
         private readonly IBolumService bolumService;
         private readonly IPersonelService personelService;
-        private readonly Personel personel;
+        private Personel personel;
+        private FormDurumu ilkFOrmDurumu;
+        private FormDurumu aktifFormDurumu;
+        private string? seciliResimYolu; // Resim değişikliğini takip etmek için
 
         public PersonelDetayForm(Personel personel) : this(personel, new BolumService(), new PersonelService())
         {
@@ -23,7 +27,36 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             this.personelService = personelService;
         }
 
-        private async void PersonelDetayForm_Load(object sender, EventArgs e)
+        private readonly record struct FormDurumu(
+                string Ad,
+                string Soyad,
+                decimal? Maas,
+                Guid? BolumId,
+                string Ulke,
+                string Il,
+                string Ilce,
+                string Mahalle,
+                string Detay,
+                string? ResimYolu
+        );
+
+        private FormDurumu DurumOlustur()
+        {
+            return new FormDurumu(
+                Ad: txtAd.Text,
+                Soyad: txtSoyad.Text,
+                Maas: decimal.TryParse(txtMaas.Text, out decimal maas) ? maas : null,
+                BolumId: cmbBolumler.SelectedValue is Guid id ? id : Guid.Empty,
+                Ulke: txtUlke.Text,
+                Il: txtIl.Text,
+                Ilce: txtIlce.Text,
+                Mahalle: txtMahalle.Text,
+                Detay: txtDetay.Text,
+                ResimYolu: this.personel.PersonelResimAd
+            );
+        }
+
+        private void FormAlanlariniDoldur(Personel personel, List<BolumListDTO> bolumler)
         {
             // Personel Bilgileri
             txtPersonelId.Text = personel.Id.ToString();
@@ -34,7 +67,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             // Bölüm Bilgileri
             cmbBolumler.DisplayMember = "BolumAd";
             cmbBolumler.ValueMember = "Id";
-            cmbBolumler.DataSource = await bolumService.SListele();
+            cmbBolumler.DataSource = bolumler;
             cmbBolumler.SelectedValue = personel.Bolum.Id;
 
             // Adres Bilgileri
@@ -45,21 +78,37 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             txtDetay.Text = personel.Adres.Detay;
 
             // Personel Resim Bilgisi
-            if(personel.PersonelResimAd is { } personelResimAd)
+            if (personel.PersonelResimAd is { } personelResimAd)
             {
                 PersonelResimHelper.Goster(pcbPersonelResim, personelResimAd);
             }
         }
 
-        private void chkDuzenle_CheckedChanged(object sender, EventArgs e)
+        private async void PersonelDetayForm_Load(object sender, EventArgs e)
+        {
+            this.seciliResimYolu = personel.PersonelResimAd;
+
+            FormAlanlariniDoldur(personel, await bolumService.SListele());
+
+            this.ilkFOrmDurumu = DurumOlustur();
+            this.aktifFormDurumu = this.ilkFOrmDurumu;
+            btnGuncelle.Enabled = false;
+        }
+
+        private async void chkDuzenle_CheckedChanged(object sender, EventArgs e)
         {
             bool duzenlemeAktif = chkDuzenle.Checked;
 
             grpPersonel.Enabled = duzenlemeAktif;
             grpAdres.Enabled = duzenlemeAktif;
 
-            btnGuncelle.Enabled = duzenlemeAktif;
-            this.PersonelDetayForm_Load(null, new EventArgs());
+            if (!duzenlemeAktif)
+            {
+                // Düzenleme kapatıldıysa yapılan değişiklikleri geri al (eski verileri bas)
+                this.seciliResimYolu = personel.PersonelResimAd;
+                FormAlanlariniDoldur(personel, cmbBolumler.DataSource as List<BolumListDTO>);
+                btnGuncelle.Enabled = false;
+            }
         }
 
         private void btnKapat_Click(object sender, EventArgs e)
@@ -78,6 +127,24 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
                 MessageBox.Show($"{this.personel.PersonelAd} adlı personel silindi.");
                 this.Close();
             }
+        }
+
+        private void btnResimTemizle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        // tüm girdi kutularından en az bir tanesi değiştiğinde bu ortak event tetiklenir
+        private void AlanlarDegisti(object sender, EventArgs e)
+        {
+            if (!chkDuzenle.Checked)
+            {
+                btnGuncelle.Enabled = false;
+                return;
+            }
+
+            this.aktifFormDurumu = DurumOlustur();
+            btnGuncelle.Enabled = (this.aktifFormDurumu != this.ilkFOrmDurumu);
         }
     }
 }

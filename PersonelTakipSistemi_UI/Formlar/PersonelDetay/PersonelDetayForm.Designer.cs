@@ -1,4 +1,4 @@
-﻿namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
+namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
 {
     partial class PersonelDetayForm
     {
@@ -140,6 +140,7 @@
             txtMaas.Name = "txtMaas";
             txtMaas.Size = new Size(199, 27);
             txtMaas.TabIndex = 6;
+            txtMaas.TextChanged += AlanlarDegisti;
             // 
             // btnResimTemizle
             // 
@@ -150,6 +151,7 @@
             btnResimTemizle.TabIndex = 10;
             btnResimTemizle.Text = "Fotoğrafı Kaldır";
             btnResimTemizle.UseVisualStyleBackColor = true;
+            btnResimTemizle.Click += btnResimTemizle_Click;
             // 
             // btnResimSec
             // 
@@ -190,6 +192,7 @@
             txtSoyad.Name = "txtSoyad";
             txtSoyad.Size = new Size(199, 27);
             txtSoyad.TabIndex = 3;
+            txtSoyad.TextChanged += AlanlarDegisti;
             // 
             // txtAd
             // 
@@ -199,6 +202,7 @@
             txtAd.Name = "txtAd";
             txtAd.Size = new Size(199, 27);
             txtAd.TabIndex = 1;
+            txtAd.TextChanged += AlanlarDegisti;
             // 
             // lblMaas
             // 
@@ -257,6 +261,7 @@
             grpAdres.TabIndex = 2;
             grpAdres.TabStop = false;
             grpAdres.Text = "Adres Bilgileri";
+            grpAdres.TextChanged += AlanlarDegisti;
             // 
             // txtDetay
             // 
@@ -268,6 +273,7 @@
             txtDetay.ScrollBars = ScrollBars.Vertical;
             txtDetay.Size = new Size(268, 99);
             txtDetay.TabIndex = 9;
+            txtDetay.TextChanged += AlanlarDegisti;
             // 
             // txtMahalle
             // 
@@ -277,6 +283,7 @@
             txtMahalle.Name = "txtMahalle";
             txtMahalle.Size = new Size(268, 27);
             txtMahalle.TabIndex = 7;
+            txtMahalle.TextChanged += AlanlarDegisti;
             // 
             // txtIlce
             // 
@@ -286,6 +293,7 @@
             txtIlce.Name = "txtIlce";
             txtIlce.Size = new Size(268, 27);
             txtIlce.TabIndex = 5;
+            txtIlce.TextChanged += AlanlarDegisti;
             // 
             // txtIl
             // 
@@ -295,6 +303,7 @@
             txtIl.Name = "txtIl";
             txtIl.Size = new Size(268, 27);
             txtIl.TabIndex = 3;
+            txtIl.TextChanged += AlanlarDegisti;
             // 
             // txtUlke
             // 
@@ -304,6 +313,7 @@
             txtUlke.Name = "txtUlke";
             txtUlke.Size = new Size(268, 27);
             txtUlke.TabIndex = 1;
+            txtUlke.TextChanged += AlanlarDegisti;
             // 
             // lblDetay
             // 
@@ -366,7 +376,6 @@
             // 
             // btnGuncelle
             // 
-            btnGuncelle.Enabled = false;
             btnGuncelle.Location = new Point(638, 451);
             btnGuncelle.Margin = new Padding(3, 4, 3, 4);
             btnGuncelle.Name = "btnGuncelle";
@@ -374,6 +383,7 @@
             btnGuncelle.TabIndex = 4;
             btnGuncelle.Text = "Güncelle";
             btnGuncelle.UseVisualStyleBackColor = true;
+            btnGuncelle.Enabled = false;
             // 
             // btnKapat
             // 

@@ -25,23 +25,29 @@ namespace PersonelTakipSistemi_Business.Concrete
             this.adresService = adresService;
         }
 
-        private static void Dogrula(PersonelEkleDTO p)
+        private static void DogrulaAlanlar(string? ad, string? soyad, decimal? maas, Guid? bolumId)
         {
-            if (string.IsNullOrWhiteSpace(p.PersonelAd) || string.IsNullOrWhiteSpace(p.PersonelSoyad))
+            if (string.IsNullOrWhiteSpace(ad) || string.IsNullOrWhiteSpace(soyad))
             {
                 throw new ValidationException("Personel adı ve soyadı boş olamaz.");
             }
 
-            if (p.PersonelMaas == null || p.PersonelMaas <= 0)
+            if (maas == null || maas <= 0)
             {
                 throw new ValidationException("Maaş sıfırdan büyük ve doğru formatta olmalıdır.");
             }
 
-            if (p.BolumId == null || p.BolumId == Guid.Empty)
+            if (bolumId == null || bolumId == Guid.Empty)
             {
                 throw new ValidationException("Personel bölümünü seçiniz.");
             }
         }
+
+        private static void Dogrula(PersonelEkleDTO p)
+            => DogrulaAlanlar(p.PersonelAd, p.PersonelSoyad, p.PersonelMaas, p.BolumId);
+
+        private static void Dogrula(PersonelGuncelleDTO p)
+            => DogrulaAlanlar(p.PersonelAd, p.PersonelSoyad, p.PersonelMaas, p.BolumId);
 
         public async Task<(PersonelListDTO, Guid)> SEKle(PersonelEkleDTO p)
         {
@@ -61,6 +67,30 @@ namespace PersonelTakipSistemi_Business.Concrete
 
             var eklenenPersonel = await personelRepository.EKle(personel);
             return (MapperConfig.Mapper.Map<PersonelListDTO>(eklenenPersonel), eklenenPersonel.Id);
+        }
+
+        public async Task SGuncelle(Guid id, PersonelGuncelleDTO p)
+        {
+            Dogrula(p);
+
+            if (p.Adres is null)
+            {
+                throw new ValidationException("Personel adres bilgileri boş olamaz.");
+            }
+
+            adresService.Dogrula(p.Adres);
+
+            var mevcutPersonel = await personelRepository.Id(id);
+            if (mevcutPersonel is null)
+            {
+                throw new ValidationException("Güncellenecek personel bulunamadı.");
+            }
+
+            // Eski Bolum nesnesi yeni BolumId ile çakışmasın diye sıfırlanır.
+            mevcutPersonel.Bolum = null!;
+            MapperConfig.Mapper.Map(p, mevcutPersonel);
+
+            await personelRepository.Guncelle(mevcutPersonel);
         }
 
         public async Task<List<PersonelListDTO>> SGetPersonellerWithBolumAsync()

@@ -77,7 +77,10 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
                     PersonelResimHelper.Sil(kaydedilenResimAdi);
 
                     // resim kopyası silindikten sorna kaybolmaması için openfiledialog taki asıl dosyaya bağladık.
-                    pcbPersonelResim.ImageLocation = ofdResim.FileName;
+                    if (File.Exists(ofdResim.FileName))
+                    {
+                        pcbPersonelResim.ImageLocation = ofdResim.FileName;
+                    }
                 }
             }
         }
