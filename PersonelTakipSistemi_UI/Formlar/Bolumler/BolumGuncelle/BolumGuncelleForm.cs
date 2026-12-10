@@ -19,11 +19,11 @@ namespace PersonelTakipSistemi_UI.Formlar.Bolumler.BolumGuncelle
 
         private void txtBolumAd_TextChanged(object sender, EventArgs e)
         {
-            if (!this.seciliBolum.Id.Equals(txtBolumAd.Text))
+            if (this.seciliBolum.BolumAd != txtBolumAd.Text && !string.IsNullOrWhiteSpace(txtBolumAd.Text))
             {
                 btnGuncelle.Enabled = true;
             }
-            else
+            else if (this.seciliBolum.BolumAd == txtBolumAd.Text || string.IsNullOrWhiteSpace(txtBolumAd.Text))
             {
                 btnGuncelle.Enabled = false;
             }

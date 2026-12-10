@@ -11,7 +11,6 @@ namespace PersonelTakipSistemi_DTO.DTOs.Personel
         public string? PersonelResimAd { get; set; }
         public Guid? BolumId { get; set; }
         public AdresGuncelleDTO Adres { get; set; }
-        public DateTime GuncellenmeTarih { get; set; } = DateTime.Now;
 
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PersonelTakipSistemi_DataAccess.Context;
 using PersonelTakipSistemi_DataAccess.Repoistory;
+using PersonelTakipSistemi_Entites.Model;
 
 namespace PersonelTakipSistemi_DataAccess.Concrete
 {
@@ -19,7 +20,16 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
         public async Task<T> Guncelle(T p)
         {
             await using var context = ContextOlustur();
-            context.Set<T>().Update(p);
+            var table = context.Set<T>();
+
+            table.Update(p);
+
+            if (p is Base item)
+            {
+                item.GuncellenmeTarih = DateTime.Now;
+                context.Entry(item).Property(x => x.OlusturulmaTarih).IsModified = false;
+            }
+
             await context.SaveChangesAsync();
             return p;
         }

@@ -15,7 +15,6 @@ namespace PersonelTakipSistemi_DTO.DTOs.Adres
         public string? Mahalle { get; set; }
 
         public string? Detay { get; set; }
-        public DateTime GuncellenmeTarih { get; set; } = DateTime.Now;
 
     }
 }

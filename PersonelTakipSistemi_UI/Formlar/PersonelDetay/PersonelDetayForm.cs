@@ -185,7 +185,6 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
                 {
                     PersonelAd = this.aktifFormDurumu.Ad,
                     PersonelSoyad = this.aktifFormDurumu.Soyad,
-                    GuncellenmeTarih = DateTime.Now,
                     BolumId = this.aktifFormDurumu.BolumId,
                     PersonelMaas = this.aktifFormDurumu.Maas,
                     PersonelResimAd = veritabaninaYazilacakResimAdi,
@@ -196,7 +195,6 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
                         Ilce = this.aktifFormDurumu.Ilce,
                         Detay = this.aktifFormDurumu.Detay,
                         Mahalle = this.aktifFormDurumu.Mahalle,
-                        GuncellenmeTarih = DateTime.Now
                     }
                 };
 
