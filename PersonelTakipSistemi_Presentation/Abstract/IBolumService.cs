@@ -10,5 +10,6 @@ namespace PersonelTakipSistemi_Business.Abstract
     {
         Task<BolumListDTO> SEKle(BolumEkleDTO p);
         Task<List<BolumListDTO>> SListele();
+        Task<BolumListDTO> SGuncelle(BolumGuncelleDTO p, Guid bolumId);
     }
 }

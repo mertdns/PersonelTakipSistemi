@@ -10,6 +10,7 @@ namespace PersonelTakipSistemi_Business.Mapping
         {
             CreateMap<Bolum, BolumListDTO>().ReverseMap();
             CreateMap<Bolum, BolumEkleDTO>().ReverseMap();
+            CreateMap<Bolum, BolumGuncelleDTO>().ReverseMap();
         }
     }
 }

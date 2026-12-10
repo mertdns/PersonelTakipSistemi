@@ -1,14 +1,16 @@
 ﻿using PersonelTakipSistemi_Business.Abstract;
 using PersonelTakipSistemi_Business.Concrete;
 using PersonelTakipSistemi_DTO.DTOs.Bolum;
+using PersonelTakipSistemi_UI.Formlar.Bolumler.BolumGuncelle;
 using System.ComponentModel.DataAnnotations;
+using PersonelTakipSistemi_Entites.Model;
 
 namespace PersonelTakipSistemi_UI.Formlar.Bolumler
 {
     public partial class BolumlerForm : Form
     {
         private readonly IBolumService bolumService = new BolumService();
-        private Guid seciliBolumId = Guid.Empty;
+        private Bolum seciliBolum = null;
 
         public BolumlerForm()
         {
@@ -53,25 +55,6 @@ namespace PersonelTakipSistemi_UI.Formlar.Bolumler
             await BolumleriYukleAsync();
         }
 
-        private void dgwBolumler_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
-            {
-                dgwBolumler.ClearSelection();
-                dgwBolumler.Rows[e.RowIndex].Selected = true;
-
-                var cellValue = dgwBolumler.Rows[e.RowIndex].Cells["Id"].Value;
-
-                if (cellValue != null && Guid.TryParse(cellValue.ToString(), out Guid id))
-                {
-                    seciliBolumId = id;
-                }
-
-                // Menüyü farenin olduğu yerde aç
-                cmsDataGridStrip.Show(Cursor.Position);
-            }
-        }
-
         private async void btnSil_Click(object sender, EventArgs e)
         {
             try
@@ -80,10 +63,10 @@ namespace PersonelTakipSistemi_UI.Formlar.Bolumler
 
                 if (cevap == DialogResult.Yes)
                 {
-                    if (this.seciliBolumId != null && this.seciliBolumId != Guid.Empty)
+                    if (this.seciliBolum.Id != null && this.seciliBolum.Id != Guid.Empty)
                     {
-                        await bolumService.SSil(seciliBolumId);
-                        seciliBolumId = Guid.Empty;
+                        await bolumService.SSil(this.seciliBolum.Id);
+                        seciliBolum = null;
 
                         MessageBox.Show("Kayıt Silindi", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -110,6 +93,35 @@ namespace PersonelTakipSistemi_UI.Formlar.Bolumler
             else
             {
                 btnBolumEkle.Enabled = false;
+            }
+        }
+
+        private async void btnDuzenle_Click(object sender, EventArgs e)
+        {
+            using BolumGuncelleForm bolumGuncelleForm =
+                new BolumGuncelleForm(seciliBolum, bolumService);
+
+            bolumGuncelleForm.ShowDialog();
+
+            await BolumleriYukleAsync();
+        }
+
+        private async void dgwBolumler_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            {
+                dgwBolumler.ClearSelection();
+                dgwBolumler.Rows[e.RowIndex].Selected = true;
+
+                var cellValue = dgwBolumler.Rows[e.RowIndex].Cells["Id"].Value;
+
+                if (cellValue != null && Guid.TryParse(cellValue.ToString(), out Guid id))
+                {
+                    seciliBolum = await bolumService.SId(id);
+                }
+
+                // Menüyü farenin olduğu yerde aç
+                cmsDataGridStrip.Show(Cursor.Position);
             }
         }
     }

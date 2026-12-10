@@ -1,8 +1,4 @@
 ﻿using PersonelTakipSistemi_Business.Abstract;
-using PersonelTakipSistemi_Business.Concrete;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace PersonelTakipSistemi_UI.Helper
 {

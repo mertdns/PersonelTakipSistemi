@@ -73,20 +73,21 @@
             // 
             cmsDataGridStrip.Items.AddRange(new ToolStripItem[] { btnSil, btnDuzenle });
             cmsDataGridStrip.Name = "cmsDataGridStrip";
-            cmsDataGridStrip.Size = new Size(117, 48);
+            cmsDataGridStrip.Size = new Size(121, 48);
             // 
             // btnSil
             // 
             btnSil.Name = "btnSil";
-            btnSil.Size = new Size(116, 22);
+            btnSil.Size = new Size(120, 22);
             btnSil.Text = "Sil";
             btnSil.Click += btnSil_Click;
             // 
             // btnDuzenle
             // 
             btnDuzenle.Name = "btnDuzenle";
-            btnDuzenle.Size = new Size(116, 22);
-            btnDuzenle.Text = "Düzenle";
+            btnDuzenle.Size = new Size(120, 22);
+            btnDuzenle.Text = "Güncelle";
+            btnDuzenle.Click += btnDuzenle_Click;
             // 
             // BolumlerForm
             // 

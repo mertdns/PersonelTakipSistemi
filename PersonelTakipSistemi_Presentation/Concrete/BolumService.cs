@@ -32,6 +32,21 @@ namespace PersonelTakipSistemi_Business.Concrete
             return MapperConfig.Mapper.Map<BolumListDTO>(bolum);
         }
 
+        public async Task<BolumListDTO> SGuncelle(BolumGuncelleDTO p, Guid bolumId)
+        {
+            if (string.IsNullOrWhiteSpace(p.BolumAd))
+            {
+                throw new ValidationException("Lütfen bölüm adını boş bırakmayın.");
+            }
+
+            var bolum = MapperConfig.Mapper.Map<Bolum>(p);
+            bolum.Id = bolumId;
+
+            await bolumRepository.Guncelle(bolum);
+
+            return MapperConfig.Mapper.Map<BolumListDTO>(bolum);
+        }
+
         public async Task<List<BolumListDTO>> SListele()
         {
             var bolumler = await bolumRepository.Listele();
