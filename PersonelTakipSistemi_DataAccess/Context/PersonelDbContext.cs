@@ -7,7 +7,7 @@ namespace PersonelTakipSistemi_DataAccess.Context
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("server=localhost; database=PersonelDb; Trusted_Connection=true; TrustServerCertificate=true;");
+            optionsBuilder.UseSqlServer("server=(localdb)\\MSSQLLocalDB; database=PersonelDb; Trusted_Connection=true; TrustServerCertificate=true;");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

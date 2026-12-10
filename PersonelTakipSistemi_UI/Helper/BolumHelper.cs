@@ -1,18 +1,15 @@
 ﻿using PersonelTakipSistemi_Business.Abstract;
-using PersonelTakipSistemi_Business.Concrete;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace PersonelTakipSistemi_UI.Helper
 {
     public class BolumHelper
     {
-        public static async Task BolumleriYukleAsync(ComboBox cmbBolumler, IBolumService bolumService)
+        public static async Task BolumleriYukleAsync(ComboBox cmbBolumler, IBolumService bolumService, string displayMember = "BolumAd", string valueMember = "Id")
         {
+            cmbBolumler.Text = "";
             var seciliBolumId = cmbBolumler.SelectedValue;
-            cmbBolumler.DisplayMember = "BolumAd";
-            cmbBolumler.ValueMember = "Id";
+            cmbBolumler.DisplayMember = displayMember;
+            cmbBolumler.ValueMember = valueMember;
             cmbBolumler.DataSource = await bolumService.SListele();
             if (seciliBolumId != null)
             {

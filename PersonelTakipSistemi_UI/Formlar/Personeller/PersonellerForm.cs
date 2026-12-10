@@ -53,8 +53,7 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
 
                 MessageBox.Show("Personel başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                dgwVeriler.DataSource = null;
-                dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
+                await PersonelHelper.PersonelleriGetirAsync(dgwVeriler, personelService);
 
                 // Kayıt başarılı olursa değerleri sıfırla
                 pcbPersonelResim.ImageLocation = null;
@@ -90,33 +89,27 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
             using BolumlerForm bolumlerForm = new BolumlerForm();
             bolumlerForm.ShowDialog();
             await BolumHelper.BolumleriYukleAsync(cmbBolumler, bolumService);
+            await PersonelHelper.PersonelleriGetirAsync(dgwVeriler, personelService);
         }
 
         private async void dgwVeriler_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (dgwVeriler.CurrentRow is not null)
             {
-                Guid personelId = Guid.Parse(dgwVeriler.CurrentRow.Cells["Id"].Value.ToString());
                 using PersonelDetayForm personelDetay = new PersonelDetayForm(
-                    await personelService.SId(personelId),
+                    await personelService.SId(Guid.Parse(dgwVeriler.CurrentRow.Cells["Id"].Value.ToString())),
                     bolumService,
                     personelService
                 );
                 personelDetay.ShowDialog();
-                dgwVeriler.DataSource = null;
-                dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
+                await PersonelHelper.PersonelleriGetirAsync(dgwVeriler, personelService);
             }
         }
 
         private async void PersonellerForm_Load(object sender, EventArgs e)
         {
-            dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
             await BolumHelper.BolumleriYukleAsync(cmbBolumler, bolumService);
-
-            if (dgwVeriler.Columns["Id"] is { } idKolonu)
-            {
-                idKolonu.Visible = false;
-            }
+            await PersonelHelper.PersonelleriGetirAsync(dgwVeriler, personelService);
         }
 
         private void btnResimSec_Click(object sender, EventArgs e)

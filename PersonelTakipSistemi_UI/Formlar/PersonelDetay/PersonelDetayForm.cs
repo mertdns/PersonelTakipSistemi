@@ -17,7 +17,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
         private Personel personel;
         private FormDurumu ilkFOrmDurumu;
         private FormDurumu aktifFormDurumu;
-        private string? seciliResimYolu; // Resim değişikliğini takip etmek için
+        private string seciliResimYolu; // resim değişikliğini takip etmek için
 
         public PersonelDetayForm(Personel personel) : this(personel, new BolumService(), new PersonelService())
         {
@@ -126,7 +126,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
 
         private async void btnSil_Click(object sender, EventArgs e)
         {
-            DialogResult cevap = MessageBox.Show("bu kaydı silmek istiyormusunuz ?", "Soru", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult cevap = MessageBox.Show("bu kayıt silinsinmi?", "Soru", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (cevap == DialogResult.Yes)
             {
