@@ -20,5 +20,6 @@ namespace PersonelTakipSistemi_DataAccess.Context
         public DbSet<Personel> Personeller { get; set; }
         public DbSet<Bolum> Bolumler { get; set; }
         public DbSet<Adres> Adresler { get; set; }
+        public DbSet<Yonetici> Yoneticiler { get; set; }
     }
 }
