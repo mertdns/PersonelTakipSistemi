@@ -24,26 +24,87 @@ namespace PersonelTakipSistemi_Business.Concrete
             this.yoneticiRepository = yoneticiRepository;
         }
 
-        public void Dogrula(YoneticiEkleDTO p)
+        public void Dogrula(YoneticiEkleDTO dto)
         {
-            if (string.IsNullOrWhiteSpace(p.YoneticiAd) || string.IsNullOrWhiteSpace(p.YoneticiSoyad))
+            if (string.IsNullOrWhiteSpace(dto.YoneticiAd) || string.IsNullOrWhiteSpace(dto.YoneticiSoyad))
             {
                 throw new ValidationException("Yönetici ad ve soyad alanları zorunlu.");
             }
 
-            if (string.IsNullOrWhiteSpace(p.YoneticiEposta) || string.IsNullOrWhiteSpace(p.YoneticiSifre))
+            if (string.IsNullOrWhiteSpace(dto.YoneticiEposta) || string.IsNullOrWhiteSpace(dto.YoneticiSifre))
             {
                 throw new ValidationException("Yönetici eposta ve şifre alanları zorunlu.");
             }
+            else
+            {
+                Dogrula(MapperConfig.Mapper.Map<YoneticiGirisDTO>(dto));
+            }
         }
 
-        public async Task<YoneticiListDTO> SEKle(YoneticiEkleDTO p)
+        public void Dogrula(YoneticiGirisDTO dto)
         {
-            Dogrula(p);
+            if (dto is null)
+            {
+                throw new ValidationException("Giriş bilgileri boş olamaz.");
+            }
 
-            p.YoneticiSifre = SifreleHelper.Sha256Hashle(p.YoneticiSifre);
+            if (string.IsNullOrWhiteSpace(dto.YoneticiEposta))
+            {
+                throw new ValidationException("E-posta alanı zorunludur.");
+            }
 
-            var eklenen = await yoneticiRepository.EKle(MapperConfig.Mapper.Map<Yonetici>(p));
+            if (string.IsNullOrWhiteSpace(dto.YoneticiSifre))
+            {
+                throw new ValidationException("Şifre alanı zorunludur.");
+            }
+
+            if (dto.YoneticiEposta.Length > 254)
+            {
+                throw new ValidationException("E-posta adresi çok uzun.");
+            }
+
+            if (!(new EmailAddressAttribute().IsValid(dto.YoneticiEposta)))
+            {
+                throw new ValidationException("Geçerli bir e-posta adresi giriniz.");
+            }
+
+            if (dto.YoneticiSifre.Length < 8)
+            {
+                throw new ValidationException("Şifre en az 8 karakter olmalıdır.");
+            }
+
+            if (dto.YoneticiSifre.Length > 128)
+            {
+                throw new ValidationException("Şifre en fazla 128 karakter olabilir.");
+            }
+        }
+
+        public async Task<bool> GirisDogrula(YoneticiGirisDTO dto)
+        {
+            Dogrula(dto);
+
+            var kullanici = await yoneticiRepository.TekilFiltre(x => x.YoneticiEposta == dto.YoneticiEposta);
+
+            if (kullanici != null)
+            {
+                bool dogruMu = SifreleHelper.Dogrula(dto.YoneticiSifre, kullanici.YoneticiSifre);
+
+                if (dogruMu)
+                {
+                    return dogruMu;
+                }
+            }
+
+            throw new ValidationException("Yönetici E-Posta veya Şifre alanı yanlış");
+        }
+
+        public async Task<YoneticiListDTO> SEKle(YoneticiEkleDTO dto)
+        {
+            Dogrula(dto);
+
+            dto.YoneticiSifre = SifreleHelper.Sha256Hashle(dto.YoneticiSifre);
+
+            var eklenen = await yoneticiRepository.EKle(MapperConfig.Mapper.Map<Yonetici>(dto));
 
             return MapperConfig.Mapper.Map<YoneticiListDTO>(eklenen);
         }

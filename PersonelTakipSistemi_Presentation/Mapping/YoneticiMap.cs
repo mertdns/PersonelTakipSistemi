@@ -10,6 +10,7 @@ namespace PersonelTakipSistemi_Business.Mapping
         {
             CreateMap<Yonetici, YoneticiEkleDTO>().ReverseMap();
             CreateMap<Yonetici, YoneticiListDTO>().ReverseMap();
+            CreateMap<YoneticiEkleDTO, YoneticiGirisDTO>().ReverseMap();
         }
     }
 }

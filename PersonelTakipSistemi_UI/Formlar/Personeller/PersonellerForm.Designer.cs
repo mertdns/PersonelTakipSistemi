@@ -219,7 +219,7 @@
             grbPersonelResim.Size = new Size(545, 171);
             grbPersonelResim.TabIndex = 13;
             grbPersonelResim.TabStop = false;
-            grbPersonelResim.Text = "groupBox1";
+            grbPersonelResim.Text = "Resim Bilgisi";
             // 
             // btnResimTemizle
             // 

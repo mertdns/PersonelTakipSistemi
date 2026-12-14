@@ -2,6 +2,7 @@
 using PersonelTakipSistemi_DataAccess.Context;
 using PersonelTakipSistemi_DataAccess.Repoistory;
 using PersonelTakipSistemi_Entites.Model;
+using System.Linq.Expressions;
 
 namespace PersonelTakipSistemi_DataAccess.Concrete
 {
@@ -56,6 +57,20 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
 
             table.Remove(entity);
             await context.SaveChangesAsync();
+        }
+
+        public async Task<T> TekilFiltre(Expression<Func<T, bool>> kural)
+        {
+            await using var context = ContextOlustur();
+            var data = await context.Set<T>().FirstOrDefaultAsync(kural);
+            return data;
+        }
+
+        public async Task<List<T>> CogulFiltre(Expression<Func<T, bool>> kural)
+        {
+            await using var context = ContextOlustur();
+            var data = await context.Set<T>().Where(kural).ToListAsync();
+            return data;
         }
     }
 }

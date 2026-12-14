@@ -1,6 +1,7 @@
 ﻿using PersonelTakipSistemi_Business.Abstract;
 using PersonelTakipSistemi_DataAccess.Concrete;
 using PersonelTakipSistemi_DataAccess.Repoistory;
+using System.Linq.Expressions;
 
 namespace PersonelTakipSistemi_Business.Concrete
 {
@@ -40,6 +41,16 @@ namespace PersonelTakipSistemi_Business.Concrete
         public async Task SSil(Guid id)
         {
             await repository.Sil(id);
+        }
+
+        public async Task<T> STekilFiltre(Expression<Func<T, bool>> kural)
+        {
+            return await repository.TekilFiltre(kural);
+        }
+
+        public async Task<List<T>> SCogulFiltre(Expression<Func<T, bool>> kural)
+        {
+            return await repository.CogulFiltre(kural);
         }
     }
 }

@@ -1,8 +1,5 @@
 ﻿using PersonelTakipSistemi_DTO.DTOs.Yonetici;
 using PersonelTakipSistemi_Entites.Model;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace PersonelTakipSistemi_Business.Abstract
 {
@@ -10,6 +7,8 @@ namespace PersonelTakipSistemi_Business.Abstract
     {
         Task<YoneticiListDTO> SEKle(YoneticiEkleDTO p);
         Task<List<YoneticiListDTO>> SListele();
+        Task<bool> GirisDogrula(YoneticiGirisDTO dto);
         void Dogrula(YoneticiEkleDTO p);
+        void Dogrula(YoneticiGirisDTO p);
     }
 }

@@ -19,7 +19,7 @@ namespace PersonelTakipSistemi_UI.Formlar.AnaEkran
 
         private void btnCikis_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
 
         private void btnPersonelIslemleri_Click(object sender, EventArgs e)

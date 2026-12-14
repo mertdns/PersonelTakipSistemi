@@ -1,7 +1,4 @@
-﻿using PersonelTakipSistemi_Entites.Model;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Linq.Expressions;
 
 namespace PersonelTakipSistemi_DataAccess.Repoistory
 {
@@ -12,5 +9,7 @@ namespace PersonelTakipSistemi_DataAccess.Repoistory
         Task<T> Id(Guid id);
         Task<T> Guncelle(T p);
         Task<List<T>> Listele();
+        Task<T> TekilFiltre(Expression<Func<T, bool>> kural);
+        Task<List<T>> CogulFiltre(Expression<Func<T, bool>> kural);
     }
 }

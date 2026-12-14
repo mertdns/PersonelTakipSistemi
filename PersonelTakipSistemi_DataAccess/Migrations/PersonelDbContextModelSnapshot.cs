@@ -130,6 +130,42 @@ namespace PersonelTakipSistemi_DataAccess.Migrations
                     b.ToTable("Personeller");
                 });
 
+            modelBuilder.Entity("PersonelTakipSistemi_Entites.Model.Yonetici", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("GuncellenmeTarih")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("OlusturulmaTarih")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("YoneticiAd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("YoneticiEposta")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("YoneticiSifre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("YoneticiSoyad")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Yoneticiler");
+                });
+
             modelBuilder.Entity("PersonelTakipSistemi_Entites.Model.Adres", b =>
                 {
                     b.HasOne("PersonelTakipSistemi_Entites.Model.Personel", "Personel")
@@ -159,7 +195,8 @@ namespace PersonelTakipSistemi_DataAccess.Migrations
 
             modelBuilder.Entity("PersonelTakipSistemi_Entites.Model.Personel", b =>
                 {
-                    b.Navigation("Adres");
+                    b.Navigation("Adres")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

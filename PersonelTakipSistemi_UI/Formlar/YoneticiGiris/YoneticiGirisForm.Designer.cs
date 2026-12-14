@@ -220,6 +220,7 @@
             Name = "YoneticiGirisForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Personel Takip Sistemi - Yönetici Girişi";
+            Load += YoneticiGirisForm_Load;
             pnlSolMenu.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();

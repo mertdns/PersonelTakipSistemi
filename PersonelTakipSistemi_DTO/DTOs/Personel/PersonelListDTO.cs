@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
+﻿
 namespace PersonelTakipSistemi_DTO.DTOs.Personel
 {
     public class PersonelListDTO

@@ -55,7 +55,7 @@ namespace PersonelTakipSistemi_UI.Helper
                 File.Delete(tamYol);
         }
 
-        public static string? Guncelle(string eskiDosyaAdi, OpenFileDialog ofd, PictureBox pcb, bool dosyaSecilsin)
+        public static string Guncelle(string eskiDosyaAdi, OpenFileDialog ofd, PictureBox pcb, bool dosyaSecilsin)
         {
             if (dosyaSecilsin)
             {
