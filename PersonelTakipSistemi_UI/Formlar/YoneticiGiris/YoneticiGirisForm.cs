@@ -52,11 +52,11 @@ namespace PersonelTakipSistemi_UI.Formlar.YoneticiGiris
             Application.Exit();
         }
 
-        private void YoneticiGirisForm_Load(object sender, EventArgs e)
+        private async void YoneticiGirisForm_Load(object sender, EventArgs e)
         {
             /* Yönetici Hesap Giriş Bilgileri (şifre hashlendiği için unutmamak amacıyla buraya not aldım)
-             * 
-             * yoneticiService.SEKle(new YoneticiEkleDTO()
+             
+            await yoneticiService.SEKle(new YoneticiEkleDTO()
             {
                 YoneticiAd = "Yönetici",
                 YoneticiSoyad = "Hesap",

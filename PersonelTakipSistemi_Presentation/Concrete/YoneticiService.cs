@@ -30,11 +30,6 @@ namespace PersonelTakipSistemi_Business.Concrete
             {
                 throw new ValidationException("Yönetici ad ve soyad alanları zorunlu.");
             }
-
-            if (string.IsNullOrWhiteSpace(dto.YoneticiEposta) || string.IsNullOrWhiteSpace(dto.YoneticiSifre))
-            {
-                throw new ValidationException("Yönetici eposta ve şifre alanları zorunlu.");
-            }
             else
             {
                 Dogrula(MapperConfig.Mapper.Map<YoneticiGirisDTO>(dto));

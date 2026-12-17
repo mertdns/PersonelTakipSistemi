@@ -1,12 +1,5 @@
 ﻿using PersonelTakipSistemi_UI.Formlar.Bolumler;
 using PersonelTakipSistemi_UI.Formlar.Personeller;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 
 namespace PersonelTakipSistemi_UI.Formlar.AnaEkran
 {
@@ -25,13 +18,22 @@ namespace PersonelTakipSistemi_UI.Formlar.AnaEkran
         private void btnPersonelIslemleri_Click(object sender, EventArgs e)
         {
             using PersonellerForm personellerForm = new PersonellerForm();
+            this.Hide();
             personellerForm.ShowDialog();
+            this.Show();
         }
 
         private void btnBolumIslemleri_Click(object sender, EventArgs e)
         {
+            this.Hide();
             using BolumlerForm bolumlerForm = new BolumlerForm();
             bolumlerForm.ShowDialog();
+            this.Show();
+        }
+
+        private void AnaEkranForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

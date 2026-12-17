@@ -35,7 +35,7 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
             return p;
         }
 
-        public virtual async Task<T> Id(Guid id)
+        public async Task<T> Id(Guid id)
         {
             await using var context = ContextOlustur();
             return await context.Set<T>().FindAsync(id);
@@ -62,14 +62,14 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
         public async Task<T> TekilFiltre(Expression<Func<T, bool>> kural)
         {
             await using var context = ContextOlustur();
-            var data = await context.Set<T>().FirstOrDefaultAsync(kural);
+            var data = await context.Set<T>().AsNoTracking().FirstOrDefaultAsync(kural);
             return data;
         }
 
         public async Task<List<T>> CogulFiltre(Expression<Func<T, bool>> kural)
         {
             await using var context = ContextOlustur();
-            var data = await context.Set<T>().Where(kural).ToListAsync();
+            var data = await context.Set<T>().Where(kural).AsNoTracking().ToListAsync();
             return data;
         }
     }

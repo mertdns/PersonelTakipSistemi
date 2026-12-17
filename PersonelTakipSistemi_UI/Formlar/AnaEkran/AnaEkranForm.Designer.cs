@@ -140,6 +140,7 @@
             Name = "AnaEkranForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Personel Takip Sistemi - Ana Ekran";
+            FormClosed += AnaEkranForm_FormClosed;
             pnlUstBar.ResumeLayout(false);
             pnlUstBar.PerformLayout();
             ResumeLayout(false);

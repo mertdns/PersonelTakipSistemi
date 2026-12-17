@@ -61,6 +61,7 @@
             Controls.Add(txtBolumAd);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
+            MinimizeBox = false;
             Name = "BolumGuncelleForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Bölüm Güncelle";
