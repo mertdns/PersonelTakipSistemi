@@ -66,7 +66,7 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
             return data;
         }
 
-        public async Task<List<T>> CogulFiltre(Expression<Func<T, bool>> kural)
+        public async virtual Task<List<T>> CogulFiltre(Expression<Func<T, bool>> kural)
         {
             await using var context = ContextOlustur();
             var data = await context.Set<T>().Where(kural).AsNoTracking().ToListAsync();

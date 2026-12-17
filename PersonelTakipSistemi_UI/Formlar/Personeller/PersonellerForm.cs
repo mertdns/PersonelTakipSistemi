@@ -21,7 +21,7 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
 
         private async void btnKaydet_Click(object sender, EventArgs e)
         {
-            string? kaydedilenResimAdi = null;
+            string kaydedilenResimAdi = null;
             bool kayitBasarili = false;
 
             try
@@ -128,6 +128,42 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
         {
             pcbPersonelResim.ImageLocation = null;
             ofdResim.FileName = null;
+        }
+
+        private async void btnPersonelAra_Click(object sender, EventArgs e)
+        {
+            string arananMetin = txtPersonelAra.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(arananMetin))
+            {
+                MessageBox.Show("Lütfen aranacak olan metni girin", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (rdbAdIleAra.Checked)
+            {
+                await PersonelHelper.ArananPersonelleriGetir(dgwVeriler, personelService, x => x.PersonelAd.Contains(arananMetin));
+            }
+            else if (rdbBolumIleAra.Checked)
+            {
+                await PersonelHelper.ArananPersonelleriGetir(dgwVeriler, personelService, x => x.Bolum.BolumAd.Contains(arananMetin));
+            }
+            else
+            {
+                MessageBox.Show("Lütfen aranacak olan sütunu seçin", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            btnAramayiTemizle.Enabled = true;
+        }
+
+        private async void btnAramayiTemizle_Click(object sender, EventArgs e)
+        {
+            await PersonelHelper.PersonelleriGetirAsync(dgwVeriler, personelService);
+            txtPersonelAra.Text = "";
+            rdbAdIleAra.Checked = false;
+            rdbBolumIleAra.Checked = false;
+            btnAramayiTemizle.Enabled = false;
         }
     }
 }

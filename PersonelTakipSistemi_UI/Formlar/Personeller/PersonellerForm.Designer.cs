@@ -50,12 +50,19 @@
             btnResimSec = new Button();
             pcbPersonelResim = new PictureBox();
             ofdResim = new OpenFileDialog();
+            grbPersonelAra = new GroupBox();
+            btnAramayiTemizle = new Button();
+            rdbBolumIleAra = new RadioButton();
+            rdbAdIleAra = new RadioButton();
+            btnPersonelAra = new Button();
+            txtPersonelAra = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgwVeriler).BeginInit();
             grbPersonelBilgileri.SuspendLayout();
             grbAdresBilgileri.SuspendLayout();
             cmsFormStrip.SuspendLayout();
             grbPersonelResim.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pcbPersonelResim).BeginInit();
+            grbPersonelAra.SuspendLayout();
             SuspendLayout();
             // 
             // txtAd
@@ -103,9 +110,10 @@
             // btnKaydet
             // 
             btnKaydet.BackColor = Color.FromArgb(255, 192, 192);
-            btnKaydet.Location = new Point(355, 636);
+            btnKaydet.Font = new Font("Segoe UI", 11F);
+            btnKaydet.Location = new Point(17, 615);
             btnKaydet.Name = "btnKaydet";
-            btnKaydet.Size = new Size(261, 47);
+            btnKaydet.Size = new Size(342, 77);
             btnKaydet.TabIndex = 5;
             btnKaydet.Text = "Personel Kaydet";
             btnKaydet.UseVisualStyleBackColor = false;
@@ -114,10 +122,10 @@
             // dgwVeriler
             // 
             dgwVeriler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgwVeriler.Location = new Point(388, 211);
+            dgwVeriler.Location = new Point(374, 280);
             dgwVeriler.Name = "dgwVeriler";
             dgwVeriler.RowHeadersWidth = 51;
-            dgwVeriler.Size = new Size(546, 412);
+            dgwVeriler.Size = new Size(559, 412);
             dgwVeriler.TabIndex = 6;
             dgwVeriler.CellDoubleClick += dgwVeriler_CellDoubleClick;
             // 
@@ -146,7 +154,7 @@
             grbPersonelBilgileri.Controls.Add(txtMaas);
             grbPersonelBilgileri.Controls.Add(lblBolumler);
             grbPersonelBilgileri.Controls.Add(cmbBolumler);
-            grbPersonelBilgileri.Location = new Point(27, 22);
+            grbPersonelBilgileri.Location = new Point(17, 22);
             grbPersonelBilgileri.Name = "grbPersonelBilgileri";
             grbPersonelBilgileri.Size = new Size(342, 252);
             grbPersonelBilgileri.TabIndex = 11;
@@ -161,7 +169,7 @@
             grbAdresBilgileri.Controls.Add(txtSehir);
             grbAdresBilgileri.Controls.Add(rctAdresDetay);
             grbAdresBilgileri.Controls.Add(lblAdresDetay);
-            grbAdresBilgileri.Location = new Point(27, 293);
+            grbAdresBilgileri.Location = new Point(17, 280);
             grbAdresBilgileri.Name = "grbAdresBilgileri";
             grbAdresBilgileri.Size = new Size(342, 329);
             grbAdresBilgileri.TabIndex = 12;
@@ -212,18 +220,18 @@
             grbPersonelResim.Controls.Add(btnResimTemizle);
             grbPersonelResim.Controls.Add(btnResimSec);
             grbPersonelResim.Controls.Add(pcbPersonelResim);
-            grbPersonelResim.Location = new Point(388, 22);
+            grbPersonelResim.Location = new Point(375, 22);
             grbPersonelResim.Margin = new Padding(3, 2, 3, 2);
             grbPersonelResim.Name = "grbPersonelResim";
             grbPersonelResim.Padding = new Padding(3, 2, 3, 2);
-            grbPersonelResim.Size = new Size(545, 171);
+            grbPersonelResim.Size = new Size(558, 171);
             grbPersonelResim.TabIndex = 13;
             grbPersonelResim.TabStop = false;
             grbPersonelResim.Text = "Resim Bilgisi";
             // 
             // btnResimTemizle
             // 
-            btnResimTemizle.Location = new Point(260, 98);
+            btnResimTemizle.Location = new Point(257, 98);
             btnResimTemizle.Name = "btnResimTemizle";
             btnResimTemizle.Size = new Size(196, 27);
             btnResimTemizle.TabIndex = 13;
@@ -233,7 +241,7 @@
             // 
             // btnResimSec
             // 
-            btnResimSec.Location = new Point(260, 65);
+            btnResimSec.Location = new Point(257, 65);
             btnResimSec.Name = "btnResimSec";
             btnResimSec.Size = new Size(196, 27);
             btnResimSec.TabIndex = 12;
@@ -244,7 +252,7 @@
             // pcbPersonelResim
             // 
             pcbPersonelResim.BorderStyle = BorderStyle.FixedSingle;
-            pcbPersonelResim.Location = new Point(137, 44);
+            pcbPersonelResim.Location = new Point(134, 44);
             pcbPersonelResim.Name = "pcbPersonelResim";
             pcbPersonelResim.Size = new Size(90, 108);
             pcbPersonelResim.SizeMode = PictureBoxSizeMode.Zoom;
@@ -257,12 +265,83 @@
             ofdResim.Filter = "Resim Dosyaları|*.jpg;*.jpeg;*.png;*.bmp";
             ofdResim.Title = "Personel Fotoğrafı Seç";
             // 
+            // grbPersonelAra
+            // 
+            grbPersonelAra.BackColor = Color.LavenderBlush;
+            grbPersonelAra.Controls.Add(btnAramayiTemizle);
+            grbPersonelAra.Controls.Add(rdbBolumIleAra);
+            grbPersonelAra.Controls.Add(rdbAdIleAra);
+            grbPersonelAra.Controls.Add(btnPersonelAra);
+            grbPersonelAra.Controls.Add(txtPersonelAra);
+            grbPersonelAra.Location = new Point(375, 198);
+            grbPersonelAra.Name = "grbPersonelAra";
+            grbPersonelAra.Size = new Size(558, 75);
+            grbPersonelAra.TabIndex = 14;
+            grbPersonelAra.TabStop = false;
+            grbPersonelAra.Text = "Personel Ara";
+            // 
+            // btnAramayiTemizle
+            // 
+            btnAramayiTemizle.BackColor = Color.Snow;
+            btnAramayiTemizle.Enabled = false;
+            btnAramayiTemizle.Font = new Font("Segoe UI", 8F);
+            btnAramayiTemizle.Location = new Point(403, 33);
+            btnAramayiTemizle.Name = "btnAramayiTemizle";
+            btnAramayiTemizle.Size = new Size(139, 23);
+            btnAramayiTemizle.TabIndex = 4;
+            btnAramayiTemizle.Text = "Aramayı Temizle";
+            btnAramayiTemizle.UseVisualStyleBackColor = false;
+            btnAramayiTemizle.Click += btnAramayiTemizle_Click;
+            // 
+            // rdbBolumIleAra
+            // 
+            rdbBolumIleAra.AutoSize = true;
+            rdbBolumIleAra.Location = new Point(288, 37);
+            rdbBolumIleAra.Name = "rdbBolumIleAra";
+            rdbBolumIleAra.Size = new Size(96, 19);
+            rdbBolumIleAra.TabIndex = 3;
+            rdbBolumIleAra.TabStop = true;
+            rdbBolumIleAra.Text = "Bölüm İle Ara";
+            rdbBolumIleAra.UseVisualStyleBackColor = true;
+            // 
+            // rdbAdIleAra
+            // 
+            rdbAdIleAra.AutoSize = true;
+            rdbAdIleAra.Location = new Point(201, 37);
+            rdbAdIleAra.Name = "rdbAdIleAra";
+            rdbAdIleAra.Size = new Size(76, 19);
+            rdbAdIleAra.TabIndex = 2;
+            rdbAdIleAra.TabStop = true;
+            rdbAdIleAra.Text = "Ad İle Ara";
+            rdbAdIleAra.UseVisualStyleBackColor = true;
+            // 
+            // btnPersonelAra
+            // 
+            btnPersonelAra.BackColor = Color.Azure;
+            btnPersonelAra.Font = new Font("Segoe UI", 8F);
+            btnPersonelAra.Location = new Point(20, 51);
+            btnPersonelAra.Name = "btnPersonelAra";
+            btnPersonelAra.Size = new Size(165, 23);
+            btnPersonelAra.TabIndex = 1;
+            btnPersonelAra.Text = "Personel Ara";
+            btnPersonelAra.UseVisualStyleBackColor = false;
+            btnPersonelAra.Click += btnPersonelAra_Click;
+            // 
+            // txtPersonelAra
+            // 
+            txtPersonelAra.Location = new Point(20, 22);
+            txtPersonelAra.Name = "txtPersonelAra";
+            txtPersonelAra.PlaceholderText = "Personel Ara";
+            txtPersonelAra.Size = new Size(165, 23);
+            txtPersonelAra.TabIndex = 0;
+            // 
             // PersonellerForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(955, 695);
+            ClientSize = new Size(955, 715);
             ContextMenuStrip = cmsFormStrip;
+            Controls.Add(grbPersonelAra);
             Controls.Add(grbPersonelResim);
             Controls.Add(grbAdresBilgileri);
             Controls.Add(grbPersonelBilgileri);
@@ -282,6 +361,8 @@
             cmsFormStrip.ResumeLayout(false);
             grbPersonelResim.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pcbPersonelResim).EndInit();
+            grbPersonelAra.ResumeLayout(false);
+            grbPersonelAra.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -308,5 +389,11 @@
         private Button btnResimSec;
         private PictureBox pcbPersonelResim;
         private OpenFileDialog ofdResim;
+        private GroupBox grbPersonelAra;
+        private Button btnPersonelAra;
+        private TextBox txtPersonelAra;
+        private Button btnAramayiTemizle;
+        private RadioButton rdbBolumIleAra;
+        private RadioButton rdbAdIleAra;
     }
 }

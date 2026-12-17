@@ -1,6 +1,7 @@
 ﻿using PersonelTakipSistemi_DTO.DTOs.Adres;
 using PersonelTakipSistemi_DTO.DTOs.Personel;
 using PersonelTakipSistemi_Entites.Model;
+using System.Linq.Expressions;
 
 namespace PersonelTakipSistemi_Business.Abstract
 {

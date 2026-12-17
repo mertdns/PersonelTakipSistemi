@@ -1,4 +1,5 @@
 ﻿using PersonelTakipSistemi_Entites.Model;
+using System.Linq.Expressions;
 
 namespace PersonelTakipSistemi_DataAccess.Repoistory
 {
