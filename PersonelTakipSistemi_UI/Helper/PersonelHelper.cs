@@ -13,7 +13,7 @@ namespace PersonelTakipSistemi_UI.Helper
             dgwVeriler.DataSource = null;
             dgwVeriler.DataSource = await personelService.SGetPersonellerWithBolumAsync();
 
-            DataGridViewHelper.SutunGizle(dgwVeriler, "Id");
+            DataGridViewHelper.KolonGizle(dgwVeriler, "Id");
         }
 
         public static async Task ArananPersonelleriGetir(DataGridView dgwVeriler, IPersonelService personelService, Expression<Func<Personel, bool>> kural)
@@ -23,7 +23,7 @@ namespace PersonelTakipSistemi_UI.Helper
             dgwVeriler.DataSource = null;
             dgwVeriler.DataSource = MapperConfig.Mapper.Map<List<PersonelListDTO>>(bulunanPersoneller);
 
-            DataGridViewHelper.SutunGizle(dgwVeriler, "Id");
+            DataGridViewHelper.KolonGizle(dgwVeriler, "Id");
         }
     }
 }

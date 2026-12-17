@@ -3,13 +3,13 @@ namespace PersonelTakipSistemi_UI.Helper
 {
     public static class DataGridViewHelper
     {
-        public static void SutunGizle(DataGridView dgw, string sutunAd)
+        public static void KolonGizle(DataGridView dgw, string gizlenecekKolonAdi)
         {
-            if (string.IsNullOrWhiteSpace(sutunAd)) return;
+            if (string.IsNullOrWhiteSpace(gizlenecekKolonAdi)) return;
 
-            if (dgw.Columns[sutunAd] is { } idKolonu)
+            if (dgw.Columns[gizlenecekKolonAdi] is { } kolon)
             {
-                idKolonu.Visible = false;
+                kolon.Visible = false;
             }
         }
     }
