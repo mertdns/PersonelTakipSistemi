@@ -34,8 +34,8 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
         private readonly record struct FormDurumu(
                 string Ad,
                 string Soyad,
-                decimal? Maas,
-                Guid? BolumId,
+                decimal Maas,
+                Guid BolumId,
                 string Ulke,
                 string Il,
                 string Ilce,
@@ -49,7 +49,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             return new FormDurumu(
                 Ad: txtAd.Text,
                 Soyad: txtSoyad.Text,
-                Maas: decimal.TryParse(txtMaas.Text, out decimal maas) ? maas : null,
+                Maas: decimal.TryParse(txtMaas.Text, out decimal maas) ? maas : 0,
                 BolumId: cmbBolumler.SelectedValue is Guid id ? id : Guid.Empty,
                 Ulke: txtUlke.Text,
                 Il: txtIl.Text,
@@ -85,6 +85,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             if (personel.PersonelResimAd is { } personelResimAd)
             {
                 PersonelResimHelper.Goster(pcbPersonelResim, personelResimAd);
+                btnResimSec.Text = "Fotoğraf Değiştir";
             }
             else
             {
@@ -126,19 +127,20 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
 
         private async void btnSil_Click(object sender, EventArgs e)
         {
-            DialogResult cevap = MessageBox.Show("bu kayıt silinsinmi?", "Soru", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult cevap = MessageBox.Show("Bu kayıt silinsinmi?", "Soru", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (cevap == DialogResult.Yes)
             {
                 await personelService.SSil(this.personel.Id);
                 PersonelResimHelper.Sil(this.personel.PersonelResimAd);
-                MessageBox.Show($"{this.personel.PersonelAd} adlı personel silindi.");
+                MessageBox.Show($"{this.personel.PersonelAd} adlı personel silindi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
             }
         }
 
         private void btnResimTemizle_Click(object sender, EventArgs e)
         {
+            btnResimSec.Text = "Fotoğraf Ekle";
             ofdResim.FileName = string.Empty;
             this.seciliResimYolu = null;
             pcbPersonelResim.ImageLocation = null;

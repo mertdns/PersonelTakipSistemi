@@ -9,7 +9,6 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
     public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
         protected PersonelDbContext ContextOlustur() => new();
-
         public async Task<T> EKle(T p)
         {
             await using var context = ContextOlustur();
@@ -25,10 +24,13 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
 
             table.Update(p);
 
-            if (p is Base item)
+            foreach (var entry in context.ChangeTracker.Entries<Base>())
             {
-                item.GuncellenmeTarih = DateTime.Now;
-                context.Entry(item).Property(x => x.OlusturulmaTarih).IsModified = false;
+                if (entry.State == EntityState.Modified)
+                {
+                    entry.Entity.GuncellenmeTarih = DateTime.Now;
+                    entry.Property(x => x.OlusturulmaTarih).IsModified = false;
+                }
             }
 
             await context.SaveChangesAsync();

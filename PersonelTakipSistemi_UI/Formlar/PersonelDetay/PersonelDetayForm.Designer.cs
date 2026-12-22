@@ -160,7 +160,7 @@ namespace PersonelTakipSistemi_UI.Formlar.PersonelDetay
             btnResimSec.Name = "btnResimSec";
             btnResimSec.Size = new Size(131, 35);
             btnResimSec.TabIndex = 9;
-            btnResimSec.Text = "Fotoğraf Değiştir";
+            btnResimSec.Text = "Fotoğraf Ekle";
             btnResimSec.UseVisualStyleBackColor = true;
             btnResimSec.Click += btnResimSec_Click;
             // 
