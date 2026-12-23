@@ -17,7 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PersonelTakipSistemi_DTO\PersonelTakipSistemi_DTO.csproj" />
-    <ProjectReference Include="..\PersonelTakipSistemi_Presentation\PersonelTakipSistemi_Business.csproj" />
+    <ProjectReference Include="..\PersonelTakipSistemi_Business\PersonelTakipSistemi_Business.csproj" />
   </ItemGroup>
 
 </Project>

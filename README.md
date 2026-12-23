@@ -23,7 +23,7 @@ PersonelTakipSistemi/
 ├── PersonelTakipSistemi_Entites/        # Varlık (Entity) modelleri (Base, Personel, Bolum, Adres)
 ├── PersonelTakipSistemi_DTO/            # Ekleme ve listeleme DTO'ları
 ├── PersonelTakipSistemi_DataAccess/     # PersonelDbContext, EF Core Migration'lar ve Repository katmanı
-├── PersonelTakipSistemi_Presentation/   # İş kuralları, doğrulama, AutoMapper profilleri (PersonelTakipSistemi_Business)
+├── PersonelTakipSistemi_Business/       # İş kuralları, doğrulama, AutoMapper profilleri
 └── PersonelTakipSistemi_UI/             # Windows Forms arayüzü (PersonellerForm, BolumlerForm, PersonelDetayForm)
 ```
 
@@ -32,7 +32,7 @@ PersonelTakipSistemi/
 - **Entities:** Hiçbir katmana bağımlı değildir.
 - **DTO:** Yalnızca `Entities` katmanına referans verir.
 - **DataAccess:** Yalnızca `Entities` katmanına referans verir; işlem bazlı `PersonelDbContext` yaşam döngüsü ve Repository deseni kullanır.
-- **Business (`PersonelTakipSistemi_Presentation`):** `DataAccess`, `DTO` ve `Entities` katmanlarına referans verir; iş kurallarını doğrular ve DTO dönüşümlerini yönetir.
+- **Business (`PersonelTakipSistemi_Business`):** `DataAccess`, `DTO` ve `Entities` katmanlarına referans verir; iş kurallarını doğrular ve DTO dönüşümlerini yönetir.
 - **UI:** Yalnızca `Business` ve `DTO` katmanlarıyla konuşur; veri erişim detaylarından izoledir.
 
 ---
