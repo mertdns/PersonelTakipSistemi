@@ -54,7 +54,7 @@ namespace PersonelTakipSistemi_UI.Formlar.YoneticiGiris
 
         private async void YoneticiGirisForm_Load(object sender, EventArgs e)
         {
-            /* Yönetici Hesap Giriş Bilgileri (şifre hashlendiği için unutmamak amacıyla buraya not aldım)
+            /* Yönetici Hesap Giriş Bilgileri (şifre hashlendiği için unutmamak amacıyla buraya not aldım bu bilgiler ile sisteme giriş yapabilirsiniz.)
              
             await yoneticiService.SEKle(new YoneticiEkleDTO()
             {

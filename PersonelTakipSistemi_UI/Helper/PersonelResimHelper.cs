@@ -6,6 +6,15 @@ namespace PersonelTakipSistemi_UI.Helper
     {
         private static string HedefKlasor => Path.Combine(Application.StartupPath, "Resources", "Personel", "ProfileImages");
 
+        // resim seç
+        public static void ResimSec(OpenFileDialog ofd, PictureBox pcb)
+        {
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                pcb.ImageLocation = ofd.FileName;
+            }
+        }
+
         public static string SeciliResmiKaydet(OpenFileDialog ofd, PictureBox pcb)
         {
             if (string.IsNullOrWhiteSpace(ofd.FileName) || !File.Exists(ofd.FileName))
@@ -21,16 +30,6 @@ namespace PersonelTakipSistemi_UI.Helper
 
             return yeniDosyaAdi;
         }
-
-        // resim seç
-        public static void ResimSec(OpenFileDialog ofd, PictureBox pcb)
-        {
-            if (ofd.ShowDialog() == DialogResult.OK) 
-            {
-                pcb.ImageLocation = ofd.FileName;
-            }
-        }
-
 
         // Veritabanından gelen dosya adını picturebox'ta göster
         public static void Goster(PictureBox pcb, string dosyaAdi)
