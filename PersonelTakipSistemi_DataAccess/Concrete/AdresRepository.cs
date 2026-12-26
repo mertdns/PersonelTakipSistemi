@@ -5,6 +5,5 @@ namespace PersonelTakipSistemi_DataAccess.Concrete
 {
     public class AdresRepository : GenericRepository<Adres>, IAdresRepository
     {
-
     }
 }

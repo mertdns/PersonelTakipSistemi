@@ -1,5 +1,4 @@
 ﻿
-
 namespace PersonelTakipSistemi_UI.Helper
 {
     public class PersonelResimHelper

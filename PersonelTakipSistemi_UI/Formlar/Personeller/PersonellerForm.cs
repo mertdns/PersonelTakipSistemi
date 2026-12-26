@@ -200,11 +200,7 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
 
         private void txtBolumAra_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode is Keys.Enter or Keys.Escape)
-            {
-                e.SuppressKeyPress = true;
-                cmbBolumler.DroppedDown = false;
-            }
+            BolumHelper.TxtBolumAraKeyDown(cmbBolumler, e, cmbBolumler_SelectionChangeCommitted);
         }
 
         private void cmbBolumler_SelectionChangeCommitted(object sender, EventArgs e)
@@ -231,6 +227,8 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
                 {
                     cmbBolumler.DataSource = BolumHelper.Bolumler;
                 }
+
+                this.cmbBolumler_SelectionChangeCommitted(null, EventArgs.Empty);
             }
             catch (Exception ex)
             {

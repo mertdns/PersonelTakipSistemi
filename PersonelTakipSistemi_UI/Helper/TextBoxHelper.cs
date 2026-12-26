@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
+﻿
 namespace PersonelTakipSistemi_UI.Helper
 {
     public class TextBoxHelper
