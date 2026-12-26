@@ -39,6 +39,7 @@
             cmbBolumler = new ComboBox();
             lblBolumler = new Label();
             grbPersonelBilgileri = new GroupBox();
+            txtBolumAra = new TextBox();
             grbAdresBilgileri = new GroupBox();
             txtMahalle = new TextBox();
             txtIlce = new TextBox();
@@ -121,6 +122,7 @@
             // 
             // dgwVeriler
             // 
+            dgwVeriler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgwVeriler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgwVeriler.Location = new Point(374, 280);
             dgwVeriler.Name = "dgwVeriler";
@@ -136,6 +138,9 @@
             cmbBolumler.Name = "cmbBolumler";
             cmbBolumler.Size = new Size(121, 23);
             cmbBolumler.TabIndex = 7;
+            cmbBolumler.DropDown += cmbBolumler_DropDown;
+            cmbBolumler.SelectionChangeCommitted += cmbBolumler_SelectionChangeCommitted;
+            cmbBolumler.DropDownClosed += cmbBolumler_DropDownClosed;
             // 
             // lblBolumler
             // 
@@ -149,6 +154,7 @@
             // grbPersonelBilgileri
             // 
             grbPersonelBilgileri.BackColor = SystemColors.ControlLight;
+            grbPersonelBilgileri.Controls.Add(txtBolumAra);
             grbPersonelBilgileri.Controls.Add(txtAd);
             grbPersonelBilgileri.Controls.Add(txtSoyad);
             grbPersonelBilgileri.Controls.Add(txtMaas);
@@ -160,6 +166,17 @@
             grbPersonelBilgileri.TabIndex = 11;
             grbPersonelBilgileri.TabStop = false;
             grbPersonelBilgileri.Text = "Personel Bilgileri";
+            // 
+            // txtBolumAra
+            // 
+            txtBolumAra.Location = new Point(168, 209);
+            txtBolumAra.Name = "txtBolumAra";
+            txtBolumAra.PlaceholderText = "Bölüm Ara";
+            txtBolumAra.Size = new Size(100, 23);
+            txtBolumAra.TabIndex = 9;
+            txtBolumAra.Visible = false;
+            txtBolumAra.TextChanged += txtBolumAra_TextChanged;
+            txtBolumAra.KeyDown += txtBolumAra_KeyDown;
             // 
             // grbAdresBilgileri
             // 
@@ -275,7 +292,7 @@
             grbPersonelAra.Controls.Add(txtPersonelAra);
             grbPersonelAra.Location = new Point(375, 198);
             grbPersonelAra.Name = "grbPersonelAra";
-            grbPersonelAra.Size = new Size(558, 75);
+            grbPersonelAra.Size = new Size(558, 76);
             grbPersonelAra.TabIndex = 14;
             grbPersonelAra.TabStop = false;
             grbPersonelAra.Text = "Personel Ara";
@@ -395,5 +412,6 @@
         private Button btnAramayiTemizle;
         private RadioButton rdbBolumIleAra;
         private RadioButton rdbAdIleAra;
+        private TextBox txtBolumAra;
     }
 }

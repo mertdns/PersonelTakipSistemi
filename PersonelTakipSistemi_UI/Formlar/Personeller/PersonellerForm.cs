@@ -1,6 +1,7 @@
 ﻿using PersonelTakipSistemi_Business.Abstract;
 using PersonelTakipSistemi_Business.Concrete;
 using PersonelTakipSistemi_DTO.DTOs.Adres;
+using PersonelTakipSistemi_DTO.DTOs.Bolum;
 using PersonelTakipSistemi_DTO.DTOs.Personel;
 using PersonelTakipSistemi_UI.Formlar.Bolumler;
 using PersonelTakipSistemi_UI.Formlar.PersonelDetay;
@@ -13,6 +14,7 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
     {
         private readonly IPersonelService personelService = new PersonelService();
         private readonly IBolumService bolumService = new BolumService();
+        private Guid seciliBolumId = Guid.Empty;
 
         public PersonellerForm()
         {
@@ -90,6 +92,7 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
             bolumlerForm.ShowDialog();
             await BolumHelper.BolumleriYukleAsync(cmbBolumler, bolumService);
             await PersonelHelper.PersonelleriGetirAsync(dgwVeriler, personelService);
+
         }
 
         private async void dgwVeriler_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -164,6 +167,75 @@ namespace PersonelTakipSistemi_UI.Formlar.Personeller
             rdbAdIleAra.Checked = false;
             rdbBolumIleAra.Checked = false;
             btnAramayiTemizle.Enabled = false;
+        }
+
+        private void cmbBolumler_DropDown(object sender, EventArgs e)
+        {
+            txtBolumAra.Text = "";
+            txtBolumAra.Visible = true;
+            txtBolumAra.Focus();
+        }
+
+        private void cmbBolumler_DropDownClosed(object sender, EventArgs e)
+        {
+            txtBolumAra.Visible = false;
+
+            cmbBolumler.DataSource = BolumHelper.Bolumler
+                .Select(x => new BolumListDTO
+                {
+                    Id = x.Id,
+                    BolumAd = x.BolumAd
+                })
+                .ToList();
+
+            if (seciliBolumId != Guid.Empty)
+            {
+                cmbBolumler.SelectedValue = seciliBolumId;
+            }
+            else
+            {
+                cmbBolumler.SelectedIndex = -1;
+            }
+        }
+
+        private void txtBolumAra_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode is Keys.Enter or Keys.Escape)
+            {
+                e.SuppressKeyPress = true;
+                cmbBolumler.DroppedDown = false;
+            }
+        }
+
+        private void cmbBolumler_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if (cmbBolumler.SelectedValue is Guid bolumId)
+            {
+                seciliBolumId = bolumId;
+            }
+        }
+
+        private void txtBolumAra_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                string arananMetin = txtBolumAra.Text.Trim();
+
+                if (!string.IsNullOrWhiteSpace(arananMetin))
+                {
+                    cmbBolumler.DataSource = BolumHelper.DisktenFiltrele(
+                        bolum => bolum.BolumAd.Contains(arananMetin, StringComparison.CurrentCultureIgnoreCase)
+                    );
+                }
+                else
+                {
+                    cmbBolumler.DataSource = BolumHelper.Bolumler;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
